@@ -51,7 +51,9 @@ button,.btn{font:600 15px Geist,sans-serif;min-height:46px;padding:0 22px;border
 #cur,#ring{position:fixed;top:0;left:0;pointer-events:none;z-index:200;mix-blend-mode:difference;display:none}
 #cur{width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#fff}
 #ring{width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:1px solid #fff;display:none;align-items:center;justify-content:center;font:600 11px Geist,sans-serif;color:#000;transition:width .25s,height .25s,margin .25s,background .25s}
-#ring.big{width:86px;height:86px;margin:-43px 0 0 -43px;background:#fff}
+#ring.big{width:58px;height:58px;margin:-29px 0 0 -29px}
+#ctag{position:fixed;top:0;left:0;pointer-events:none;z-index:201;font:600 12px Geist,sans-serif;padding:3px 10px;border-radius:999px;background:var(--bone);color:var(--char);opacity:0;transition:opacity .15s;display:none}
+@media (pointer:fine){#ctag{display:block}}
 @media (pointer:fine){#cur{display:block}#ring{display:flex}body,a,button,canvas{cursor:none}}
 #bar{position:fixed;top:0;left:0;height:2px;background:var(--mist);width:0;z-index:60}
 nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,color .3s;color:var(--bone)}
@@ -65,7 +67,7 @@ nav kbd{font:500 12px "Geist Mono",monospace;opacity:.6}
 @media(max-width:900px){nav .links{display:none}}
 @media(max-width:480px){#tbtn{display:none}}
 </style>
-<div id="cur"></div><div id="ring"></div>
+<div id="cur"></div><div id="ring"></div><div id="ctag"></div>
 <div id="bar"></div>
 <nav id="nav"><div class="wrap">
   <a class="logo" href="#top">Tirtharaj</a>
@@ -492,11 +494,11 @@ addEventListener('pointermove',e=>{if(!sd)return;sd.m=Math.abs(e.clientX-sd.x);s
 addEventListener('pointerup',()=>{if(!sd)return;shelf.style.scrollSnapType='';setTimeout(()=>sd=null,0)});
 shelf.addEventListener('click',e=>{if(sd&&sd.m>6)e.preventDefault()},true);
 
-const cur=$('#cur'),ring=$('#ring');let cx=-100,cy=-100,rx=-100,ry=-100;
+const cur=$('#cur'),ring=$('#ring'),ctag=$('#ctag');let cx=-100,cy=-100,rx=-100,ry=-100;
 addEventListener('pointermove',e=>{cx=e.clientX;cy=e.clientY;
  const t=e.target.closest&&e.target.closest('[data-c],a,button,summary');
- const lab=t&&t.dataset?t.dataset.c:'';ring.textContent=lab||'';ring.classList.toggle('big',!!lab)});
-function curLoop(){rx+=(cx-rx)*.18;ry+=(cy-ry)*.18;cur.style.transform=`translate(${cx}px,${cy}px)`;ring.style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(curLoop)}
+ const lab=t&&t.dataset?t.dataset.c:'';ring.classList.toggle('big',!!t);const cvl=lab&&t.tagName==='CANVAS';ctag.textContent=cvl?lab:'';ctag.style.opacity=cvl?1:0});
+function curLoop(){rx+=(cx-rx)*.18;ry+=(cy-ry)*.18;cur.style.transform=`translate(${cx}px,${cy}px)`;ring.style.transform=`translate(${rx}px,${ry}px)`;ctag.style.transform=`translate(${cx+18}px,${cy+18}px)`;requestAnimationFrame(curLoop)}
 if(FINE)curLoop();
 if(FINE){$$('.mag').forEach(m=>{m.addEventListener('pointermove',e=>{const r=m.getBoundingClientRect();m.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});m.addEventListener('pointerleave',()=>m.style.transform='')})}
 $$('.spot').forEach(s=>s.addEventListener('pointermove',e=>{const r=s.getBoundingClientRect();s.style.setProperty('--mx',e.clientX-r.left+'px');s.style.setProperty('--my',e.clientY-r.top+'px')}));
