@@ -120,7 +120,7 @@ nav kbd{font:500 12px "Geist Mono",monospace;opacity:.6}
 .scrollcue{position:absolute;left:50%;bottom:18px;translate:-50% 0;font-size:13px;color:#8b8a84;animation:bob 2.4s infinite}
 @keyframes bob{50%{transform:translateY(6px)}}
 #sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media(max-width:700px){.scrollcue{display:none}.stage2 .wrap{justify-content:flex-start;align-items:flex-end;height:100%}.stage2{align-items:stretch}.stage2 .txt{background:color-mix(in srgb,var(--char) 75%,transparent);padding:18px;border-radius:16px;backdrop-filter:blur(6px)}}
+@media(max-width:700px){.stage2 .txt p{display:none}.stage2 h2{font-size:26px}.stage2 .facts{margin-top:14px}.stage2 .facts b{font-size:24px}.scrollcue{display:none}.stage2 .wrap{justify-content:flex-start;align-items:flex-end;height:100%}.stage2{align-items:stretch}.stage2 .txt{background:color-mix(in srgb,var(--char) 75%,transparent);padding:18px;border-radius:16px;backdrop-filter:blur(6px)}}
 </style>
 <header id="top" class="hero">
  <div class="pin">
@@ -542,7 +542,7 @@ tick();setInterval(tick,20000);
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText('tirtharajdroy@gmail.com');$('#copied').textContent='Email copied.'}catch(e){$('#copied').textContent='Copy blocked here. The address is tirtharajdroy@gmail.com'}};
 
 const hc=$('#hero'),hx=hc.getContext('2d');
-let pts=[],mouse={x:-1e4,y:-1e4,down:false,px:0,py:0},W=0,H=0,heroGap=4,rotY=0,rotX=-.35,vy=RM?0:.004,vx=0,heroVis=true,shape='moon',tlX=0,tlY=0,hold=false,downT=0,holdTimer=0,downX=0,downY=0;
+let pts=[],mouse={x:-1e4,y:-1e4,down:false,px:0,py:0},W=0,H=0,heroGap=4,rotY=0,rotX=-.35,vy=RM?0:.004,vx=0,heroVis=true,shape='moon',tlX=0,tlY=0,hold=false,downT=0,holdTimer=0,downX=0,downY=0,mR=100,mCy=200;
 const buzz=n=>{try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};let askedT=false;
 const askTilt=()=>{if(askedT)return;askedT=true;try{if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission)DeviceOrientationEvent.requestPermission().catch(()=>{})}catch(e){}};
 function buildHero(){
@@ -565,6 +565,7 @@ function buildHero(){
   if(Math.random()<.35){const k=Math.random()*NL[li]|0;p.nt=[-.9+li*.45+rnd()*.03,(k-(NL[li]-1)/2)*.3+rnd()*.03,rnd()*.03]}
   else{const l2=Math.min(3,li),a=Math.random()*NL[l2]|0,b=Math.random()*NL[l2+1]|0,u=Math.random(),y1=(a-(NL[l2]-1)/2)*.3,y2=(b-(NL[l2+1]-1)/2)*.3;p.nt=[-.9+l2*.45+.45*u,y1+(y2-y1)*u,rnd()*.01]}
   if(p.sx===undefined){p.sx=p.m[0];p.sy=p.m[1];p.sz=p.m[2]}});
+ {const hn=$('#hint'),tx=$('#s2 .txt'),tp=hn.offsetTop+hn.offsetHeight+18,bt=tx.offsetTop-18,half=Math.max(90,(bt-tp)/2);mR=Math.min(W*.42,600*half/(600+1.2*half));mCy=tp+half}
  if(RM)pts.forEach(p=>{p.x=p.hx;p.y=p.hy});
 }
 function heroFrame(){
@@ -572,7 +573,7 @@ function heroFrame(){
  hx.clearRect(0,0,W,H);const LT=document.documentElement.dataset.theme==='light';
  const e=heroP<.2?0:Math.min(1,(heroP-.2)/.4),k=e*e*(3-2*e);
  if(!mouse.down){rotY+=vy;rotX+=vx;vy+=((RM||shape==='net'?0:.004)-vy)*.02;vx*=.94;if(shape==='net'){rotY+=(Math.round(rotY/Math.PI)*Math.PI-rotY)*.04;rotX+=(-.12-rotX)*.04}}
- const R=W<700?Math.min(W*.36,H*.2):Math.min(W,H)*.3,ccx=W<700?W*.5:W*.34,ccy=W<700?H*.3:H*.5,cy=Math.cos(rotY+tlY),sy=Math.sin(rotY+tlY),cxr=Math.cos(rotX+tlX),sxr=Math.sin(rotX+tlX);
+ const R=W<700?mR:Math.min(W,H)*.3,ccx=W<700?W*.5:W*.34,ccy=W<700?mCy:H*.5,cy=Math.cos(rotY+tlY),sy=Math.sin(rotY+tlY),cxr=Math.cos(rotX+tlX),sxr=Math.sin(rotX+tlX);
  const R2=110*110,sz=Math.max(1.6,heroGap-1.4);
  for(const p of pts){
   const T=shape==='net'?p.nt:shape==='galaxy'?p.g:p.m;p.sx+=(T[0]-p.sx)*.06;p.sy+=(T[1]-p.sy)*.06;p.sz+=(T[2]-p.sz)*.06;
