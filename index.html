@@ -1,24 +1,616 @@
-<!doctype html>
-<html lang="en" class="dark">
-
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Tirtharaj Dutta Roy | Neural Architect</title>
-    <meta name="description" content="Portfolio of Tirtharaj Dutta Roy — Creative Developer specializing in Neural Architectures, ML Optimization, and full-stack software development." />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;0,700;1,400;1,700&family=Space+Grotesk:wght@300;400;500;700&family=Inter:wght@400;500;600&display=swap"
-        rel="stylesheet">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
-        rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tirtharaj Dutta Roy</title>
+<meta name="claude:search" content="Personal portfolio website of an AI and machine learning engineering student. Visitors explore projects, try live in-browser demos of K-means clustering, low-light image enhancement and seismic event triggering, and open a command palette to jump around. Bold Klein-blue and white poster style with an interactive particle name in the hero.">
+<meta name="description" content="Tirtharaj Dutta Roy — B.Tech CSE (AI/ML) at LPU. Machine learning, computer vision, NLP and LLM projects, with live demos.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--blue:light-dark(#1c25c8,#151c9a);--paper:light-dark(#f7f8ff,#0b0d2b);--ink:light-dark(#0b0d2b,#eef0ff);--soft:light-dark(#4a4f7a,#a9aee0);--line:light-dark(#d9dcf5,#262a5c);--pink:#ff4f9a;--card:light-dark(#fff,#12153a);--on:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Syne,"Inter Tight",sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(34px,5vw,52px);letter-spacing:-.01em}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.band{padding:clamp(64px,9vw,120px) 0}
+.blue{background:var(--blue);color:var(--on)}
+.lede{color:var(--soft);max-width:60ch;margin:14px 0 0}
+.blue .lede{color:#cfd3ff}
+button,.btn{font:600 15px "Inter Tight",sans-serif;min-height:44px;padding:0 20px;border-radius:999px;border:2px solid currentColor;background:none;color:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn.solid{background:var(--pink);border-color:var(--pink);color:#fff}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
 </head>
-
 <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-</body>
 
+<style>
+#bar{position:fixed;top:0;left:0;height:3px;background:var(--pink);width:0;z-index:60}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s}
+nav.s{background:color-mix(in srgb,var(--blue) 92%,transparent);backdrop-filter:blur(10px)}
+nav .wrap{display:flex;align-items:center;gap:16px;height:64px;color:#fff}
+nav .logo{font:800 20px Syne,sans-serif;text-decoration:none;margin-right:auto}
+nav .links{display:flex;gap:22px;font-weight:500;font-size:15px}
+nav .links a{text-decoration:none;opacity:.85}nav .links a:hover{opacity:1}
+#kbtn{border-color:rgba(255,255,255,.5);font-size:14px;padding:0 14px}
+#kbtn kbd{font:inherit;opacity:.7}
+@media(max-width:860px){nav .links{display:none}}
+</style>
+<div id="bar"></div>
+<nav id="nav"><div class="wrap">
+  <a class="logo" href="#top">TDR</a>
+  <div class="links"><a href="#lab">Lab</a><a href="#work">Work</a><a href="#research">Research</a><a href="#path">Path</a><a href="#proof">Certificates</a><a href="#contact">Contact</a></div>
+  <button id="kbtn" aria-label="Open command palette">Jump to <kbd>Ctrl K</kbd></button>
+</div></nav>
+
+<style>
+#top{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+#hero{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+#top .wrap{position:relative;width:100%;padding-bottom:clamp(28px,5vw,56px);pointer-events:none}
+#top .wrap *{pointer-events:auto}
+.hi{font-size:clamp(17px,2vw,21px);max-width:44ch;margin:0 0 22px;color:#e3e6ff}
+.hrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.status{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:30px;padding-top:18px;border-top:1px solid rgba(255,255,255,.25);font-size:15px;color:#cfd3ff}
+.status b{color:#fff;font-weight:600}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--pink);margin-right:8px;animation:p 2s infinite}
+@keyframes p{50%{opacity:.3}}
+.hint{position:absolute;top:84px;right:clamp(16px,4vw,40px);font-size:14px;color:#b9beff}
+#sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+<header id="top" class="blue">
+  <canvas id="hero" aria-hidden="true"></canvas>
+  <h1 id="sr">Tirtharaj Dutta Roy</h1>
+  <p class="hint">Move through the name. Click to scatter it.</p>
+  <div class="wrap">
+    <p class="hi">Tirtharaj Dutta Roy. Final-year computer science student at LPU who builds machine learning systems you can see working: vision in the dark, moonquake maps, recommenders and LLM research.</p>
+    <div class="hrow">
+      <a class="btn solid" href="#lab">Try the live lab</a>
+      <a class="btn" href="https://tirtharaj-dutta-roy.vercel.app/resume.pdf" target="_blank" rel="noopener">Open resume</a>
+    </div>
+    <div class="status">
+      <span><span class="dot"></span><b>Now</b> Robotics Project Guide at Moonpreneur</span>
+      <span><b>Studying</b> B.Tech CSE, AI and ML, minor in economics</span>
+      <span><b>My time</b> <span id="clock">IST</span></span>
+    </div>
+  </div>
+</header>
+
+<style>
+#lab .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:36px 0 18px}
+.tabs button{border-color:var(--line);color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.stage{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:start}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}}
+.cv{width:100%;aspect-ratio:16/10;display:block;border-radius:18px;background:#0b0d2b;touch-action:none;cursor:crosshair}
+.side h3{font-size:28px;margin-bottom:8px}
+.side p{margin:0 0 14px;color:var(--soft)}
+.ctl{display:grid;gap:14px;margin:18px 0}
+.ctl label{display:grid;gap:4px;font-weight:600;font-size:15px}
+.ctl output{font-weight:500;color:var(--soft)}
+input[type=range]{width:100%;accent-color:var(--pink);height:28px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row button{border-color:var(--line);font-size:14px;padding:0 16px}
+.row button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.meter{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15px;margin-top:6px}
+.meter b{font:700 26px Syne,sans-serif}
+.note{font-size:13px;color:var(--soft)}
+.pane[hidden]{display:none}
+</style>
+<section id="lab" class="band">
+ <div class="wrap">
+  <div class="head">
+   <div><h2>The lab runs in your browser</h2>
+   <p class="lede">Three ideas behind my projects, rebuilt as small working demos. Real algorithms, synthetic data, nothing faked.</p></div>
+  </div>
+  <div class="tabs" role="tablist">
+   <button role="tab" aria-selected="true" data-t="km">Clustering movies</button>
+   <button role="tab" aria-selected="false" data-t="ll">Seeing in the dark</button>
+   <button role="tab" aria-selected="false" data-t="sq">Catching moonquakes</button>
+  </div>
+
+  <div class="pane stage" id="p-km">
+   <canvas class="cv" id="km"></canvas>
+   <div class="side">
+    <h3>K-means, step by step</h3>
+    <p>CineCluster groups movies by their features with K-means, then uses PCA to draw them in 2D. Here every dot is a made-up movie. Click the canvas to add more, then watch the centroids pull their clusters together.</p>
+    <div class="ctl">
+     <label>Clusters (k) <output id="kv">4</output><input type="range" id="kk" min="2" max="7" value="4"></label>
+    </div>
+    <div class="row"><button id="kstep">Step once</button><button id="krun" class="on">Pause</button><button id="knew">New movies</button></div>
+    <div class="meter" style="margin-top:18px"><b id="kit">0</b><span>iterations</span><b id="kin">0</b><span>inertia (lower is tighter)</span></div>
+   </div>
+  </div>
+
+  <div class="pane stage" id="p-ll" hidden>
+   <canvas class="cv" id="ll" style="cursor:ew-resize"></canvas>
+   <div class="side">
+    <h3>Lift the night</h3>
+    <p>NightSight enhances night images before a YOLOv8 detector looks at them. Drag across the street scene: left is the raw dark frame, right is the enhanced one. The enhancement below is computed pixel by pixel, live.</p>
+    <div class="row" id="llm"><button data-m="gamma" class="on">Gamma</button><button data-m="clahe">CLAHE</button><button data-m="both">CLAHE + gamma</button></div>
+    <div class="ctl">
+     <label>Gamma <output id="gv">0.45</output><input type="range" id="gg" min="0.2" max="1" step="0.05" value="0.45"></label>
+     <label>CLAHE clip limit <output id="cv">3.0</output><input type="range" id="cc" min="1" max="8" step="0.5" value="3"></label>
+    </div>
+    <div class="row"><button id="llbox">Show hidden objects</button></div>
+    <p class="note" style="margin-top:12px">Boxes mark where objects were drawn, not detector output.</p>
+   </div>
+  </div>
+
+  <div class="pane stage" id="p-sq" hidden>
+   <canvas class="cv" id="sq"></canvas>
+   <div class="side">
+    <h3>STA/LTA trigger</h3>
+    <p>SeismicSense maps lunar seismic events from Apollo data. A classic first step in seismology is the STA/LTA trigger: compare short-term energy to long-term energy and flag sudden jumps. This trace is synthetic and scrolls live.</p>
+    <div class="ctl">
+     <label>Trigger threshold <output id="tv">3.0</output><input type="range" id="tt" min="1.5" max="6" step="0.1" value="3"></label>
+     <label>Background noise <output id="nv">1.0</output><input type="range" id="nn" min="0.3" max="3" step="0.1" value="1"></label>
+    </div>
+    <div class="row"><button id="qquake">Inject a quake</button></div>
+    <div class="meter" style="margin-top:18px"><b id="qhit">0</b><span>events caught</span><b id="qmiss">0</b><span>false alarms</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+#work .filters{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 10px}
+#work .filters button{border-color:var(--line);font-size:14px}
+#work .filters button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.proj{border-top:1px solid var(--line)}
+.proj:last-child{border-bottom:1px solid var(--line)}
+.proj summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;align-items:center;padding:24px 0}
+.proj summary::-webkit-details-marker{display:none}
+.proj h3{font-size:clamp(26px,3.4vw,40px);transition:color .2s}
+.proj summary:hover h3{color:var(--pink)}
+.proj .what{grid-column:1;color:var(--soft);margin:0}
+.proj .yr{grid-row:1/3;grid-column:2;font-weight:600;color:var(--soft);font-size:15px;text-align:right}
+.plus{display:inline-block;width:30px;height:30px;border-radius:50%;border:2px solid var(--line);position:relative;vertical-align:middle;margin-left:12px;transition:transform .3s}
+.plus::before,.plus::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;background:currentColor;translate:-50% -50%}
+.plus::after{rotate:90deg}
+.proj[open] .plus{transform:rotate(45deg);border-color:var(--pink);color:var(--pink)}
+.pbody{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;padding:0 0 30px}
+@media(max-width:760px){.pbody{grid-template-columns:minmax(0,1fr)}}
+.pbody ul{margin:0;padding-left:20px}.pbody li{margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-content:start}
+.chips span{font-size:14px;padding:4px 12px;border-radius:999px;background:color-mix(in srgb,var(--blue) 12%,transparent);font-weight:500}
+.pbody .links{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px}
+.pbody .links a{font-size:14px;min-height:40px}
+</style>
+<section id="work" class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>Selected work</h2>
+  <p class="lede">Open any project for what it does and how it is built.</p>
+  <div class="filters" id="filters"></div>
+  <div id="plist"></div>
+ </div>
+</section>
+
+<style>
+#research .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:2px;margin-top:40px;background:rgba(255,255,255,.18);border-radius:20px;overflow:hidden}
+#research article{background:var(--blue);padding:28px 26px;display:flex;flex-direction:column;gap:10px}
+#research .k{font-size:14px;font-weight:600;color:var(--pink);background:#fff;align-self:start;padding:3px 12px;border-radius:999px}
+#research h3{font-size:24px}
+#research p{margin:0;color:#d6d9ff;font-size:16px}
+</style>
+<section id="research" class="band blue">
+ <div class="wrap">
+  <h2>Research and inventions</h2>
+  <p class="lede">Work that goes past a course grade: papers in progress and university invention disclosures.</p>
+  <div class="grid" id="rgrid"></div>
+ </div>
+</section>
+
+<style>
+#path .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,70px);margin-top:40px}
+@media(max-width:820px){#path .cols{grid-template-columns:minmax(0,1fr)}}
+#path h3{font-size:22px;margin-bottom:18px}
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 26px 26px}
+.tl li::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--paper);border:3px solid var(--blue)}
+.tl li.now::before{background:var(--pink);border-color:var(--pink)}
+.tl .d{font-size:14px;font-weight:600;color:var(--soft)}
+.tl b{display:block;font-size:19px}
+.tl span.s{color:var(--soft)}
+.stack{display:grid;gap:18px}
+.stack div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:12px;align-items:baseline}
+.stack dt{font-weight:600}
+.stack dd{margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.stack dd span{font-size:14px;padding:4px 12px;border:1px solid var(--line);border-radius:999px}
+@media(max-width:500px){.stack div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="path" class="band">
+ <div class="wrap">
+  <h2>Path so far</h2>
+  <div class="cols">
+   <div><h3>Experience and education</h3><ol class="tl" id="tl"></ol></div>
+   <div><h3>What I build with</h3><dl class="stack" id="stack"></dl>
+    <h3 style="margin-top:40px">Recognition</h3><ol class="tl" id="awards"></ol></div>
+  </div>
+ </div>
+</section>
+
+<style>
+#proof{background:var(--ink);color:var(--paper)}
+#proof .lede{color:color-mix(in srgb,var(--paper) 70%,transparent)}
+.shelf{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:36px 0 18px;scrollbar-width:thin}
+.cert{flex:0 0 min(78%,300px);scroll-snap-align:start;border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:8px;text-decoration:none;min-height:210px;background:color-mix(in srgb,var(--paper) 7%,transparent);border:1px solid color-mix(in srgb,var(--paper) 18%,transparent);transition:transform .25s,border-color .25s}
+.cert:hover{transform:translateY(-4px);border-color:var(--pink)}
+.cert .who{font-weight:600;color:var(--pink);font-size:15px}
+.cert h3{font-size:21px;line-height:1.15}
+.cert .when{margin-top:auto;font-size:14px;opacity:.7}
+.shelfnav{display:flex;gap:10px;justify-content:flex-end}
+.shelfnav button{width:44px;padding:0;justify-content:center}
+</style>
+<section id="proof" class="band">
+ <div class="wrap">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px">
+   <div><h2>Certificates</h2><p class="lede">Each card opens the original certificate.</p></div>
+   <div class="shelfnav"><button id="sl" aria-label="Previous">&#8592;</button><button id="sr2" aria-label="Next">&#8594;</button></div>
+  </div>
+  <div class="shelf" id="shelf"></div>
+ </div>
+</section>
+
+<style>
+#contact{text-align:left}
+#contact h2{font-size:clamp(44px,9vw,120px);line-height:.95;letter-spacing:-.02em;max-width:12ch}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:34px}
+.mail a.addr{font:700 clamp(20px,3vw,32px) Syne,sans-serif;text-decoration-thickness:2px;text-underline-offset:6px;overflow-wrap:anywhere}
+#copied{font-size:15px;color:#ffd0e4;min-height:1.6em}
+.socials{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+footer{padding:28px 0;font-size:14px;color:#cfd3ff;border-top:1px solid rgba(255,255,255,.2)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+</style>
+<section id="contact" class="band blue">
+ <div class="wrap">
+  <h2>Let's build something people use.</h2>
+  <p class="lede">Open to ML and software roles, research collaborations and interesting problems. Email is the fastest way to reach me.</p>
+  <div class="mail"><a class="addr" href="mailto:tirtharajdroy@gmail.com">tirtharajdroy@gmail.com</a><button id="copy">Copy email</button></div>
+  <div id="copied" aria-live="polite"></div>
+  <div class="socials">
+   <a class="btn" href="https://www.linkedin.com/in/tirtharaj-d-roy-8972a2278/" target="_blank" rel="noopener">LinkedIn</a>
+   <a class="btn" href="https://github.com/Tirtharaj-D-Roy" target="_blank" rel="noopener">GitHub</a>
+   <a class="btn" href="https://tirtharaj-dutta-roy.vercel.app/resume.pdf" target="_blank" rel="noopener">Resume</a>
+  </div>
+ </div>
+</section>
+<footer class="blue"><div class="wrap"><span>© 2026 Tirtharaj Dutta Roy</span><span>Press Ctrl K anywhere to jump around</span></div></footer>
+
+<style>
+#pal{position:fixed;inset:0;z-index:100;background:rgba(5,7,30,.55);backdrop-filter:blur(4px);display:none;align-items:flex-start;justify-content:center;padding:12vh 16px 16px}
+#pal.open{display:flex}
+#pal .box{width:min(560px,100%);background:var(--card);color:var(--ink);border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.4);overflow:hidden}
+#pal input{width:100%;border:0;border-bottom:1px solid var(--line);padding:18px 20px;font:500 17px "Inter Tight",sans-serif;background:none;color:inherit;outline:none}
+#pal ul{list-style:none;margin:0;padding:8px;max-height:50vh;overflow:auto}
+#pal li{padding:11px 14px;border-radius:10px;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
+#pal li small{color:var(--soft)}
+#pal li[aria-selected=true]{background:var(--blue);color:#fff}
+#pal li[aria-selected=true] small{color:#cfd3ff}
+</style>
+<div id="pal" role="dialog" aria-modal="true" aria-label="Command palette"><div class="box">
+ <input id="pq" placeholder="Search sections, projects and actions" autocomplete="off" aria-label="Search">
+ <ul id="pl" role="listbox"></ul>
+</div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SITE='https://tirtharaj-dutta-roy.vercel.app';
+
+const P=[
+ {n:'SkyAlarm',t:'apps',y:'2026',w:'A Flutter alarm clock whose ringtone and visuals change with the weather.',
+  pts:['Alarm sound and screen adapt to live weather conditions','Growing into a full clock app: world clock, timer, stopwatch and bedtime','Gemini support planned inside the app','Runs daily on my own phone, so every update installs in place without losing alarms'],
+  st:['Flutter','Dart','Weather data','Gemini']},
+ {n:'NewsLens',t:'ml',y:'2026',w:'A zero-shot news classifier that labels headlines with no task-specific training.',
+  pts:['Uses BART-large-MNLI to score any article against any set of topic labels','Adding a new category needs no retraining, only a new label'],
+  st:['Python','Transformers','BART-large-MNLI','NLP']},
+ {n:'NightSight',t:'ml',y:'2026',w:'Low-light object detection: enhance night images, then detect what is in them.',
+  pts:['Enhancement pipeline with CLAHE, gamma correction and pretrained Zero-DCE','Detection with pretrained YOLOv8, no custom training','Evaluated on a 16,000-image subset of the BDD100K night set','Written up as the basis of a research paper'],
+  st:['Python','YOLOv8','OpenCV','Zero-DCE','Colab'],demo:'ll'},
+ {n:'SeismicSense',t:'ml',y:'2026',w:'An LLM and agent-driven map of seismic events on the Moon, from Apollo data.',
+  pts:['Built on the NASA Space Apps challenge "Make a Moonquake Map 2.0"','Heavily LLM and agent based, built to be demoed live','Built with Krishna Sharma; I handled everything beyond the UI, report and slides','University invention disclosure in preparation'],
+  st:['Python','LLMs','AI agents','Apollo seismic data'],demo:'sq'},
+ {n:'CineCluster',t:'ml',y:'2026',w:'A movie recommender that groups films with K-means and maps them with PCA.',
+  pts:['K-means clustering over movie features','PCA projection to visualise the clusters in 2D','Defended function by function in the course presentation'],
+  st:['Python','scikit-learn','K-means','PCA'],demo:'km'},
+ {n:'CineMate',t:'apps',y:'2026',w:'A mood-based movie and TV recommender, hosted as its own website.',
+  pts:['Pick a mood, get movie and show suggestions','Built for my own use and shared with friends'],
+  st:['Web app','Vercel'],link:['Open CineMate','https://cinemate-nu-jet.vercel.app']},
+ {n:'Neural-X',t:'ml',y:'2026',w:'A zero-shot multi-label text classifier with a brutalist terminal interface.',
+  pts:['Assigns several labels to one text at once, without labelled training data','Terminal-style interface built for the course demo','Invention disclosure drafted'],
+  st:['Python','Zero-shot NLP','Multi-label']},
+ {n:'Turbofan engine life prediction',t:'ml',y:'2026',w:'Predicts the remaining useful life of jet engines from sensor data.',
+  pts:['Remaining-useful-life prediction on NASA C-MAPSS turbofan data','Results shown on a deployed dashboard'],
+  st:['Python','Time series','NASA C-MAPSS','Netlify']},
+ {n:'Student-Dropout Predictor',t:'ml',y:'Earlier',w:'Flags students at risk of dropping out, on heavily imbalanced data.',
+  pts:['Handled a 12% class imbalance with SMOTE','Raised minority-class recall from 0.78 to 0.95','Under 500 ms inference in a Streamlit app'],
+  st:['Python','Streamlit','scikit-learn','pandas','SMOTE'],link:['View source','https://github.com/Tirtharaj-D-Roy/student-dropout-predictor']},
+ {n:'Image to PDF Converter',t:'apps',y:'Earlier',w:'Batch-converts 50+ high-resolution images into a PDF, fully on device.',
+  pts:['100% local processing with zero API calls'],
+  st:['Flutter','Dart','Android Studio'],link:['View source','https://github.com/Tirtharaj-D-Roy/Image_To_PDF']},
+ {n:'Emotion-Based Poem Generator',t:'ml',y:'Earlier',w:'Writes poems from a mood, in three or more languages.',
+  pts:['Context-aware prompt system across 3+ languages','Kept the UI at 60 FPS through 3 to 4 second API waits'],
+  st:['HTML','CSS','JavaScript','OpenAI API'],link:['View source','https://github.com/Tirtharaj-D-Roy/Emotion-Based_Poem_Generator']}
+];
+const R=[
+ {k:'Capstone, in progress',n:'Editing concepts inside LLMs to curb hallucination',d:'Sparse-autoencoder based concept editing for hallucination suppression, in a team of six. I own evaluation, baselines and statistics.'},
+ {k:'Paper, in progress',n:'Groundwater depletion from space',d:'Predicting groundwater depletion with GRACE satellite gravimetry and crop-pattern-aware machine learning. First author.'},
+ {k:'Paper basis',n:'NightSight',d:'Low-light object detection via image enhancement, evaluated on the BDD100K night set.'},
+ {k:'Invention disclosure',n:'Adaptive cache eviction',d:'Evicting cache entries by predicting access patterns instead of fixed rules like LRU.'},
+ {k:'Invention disclosure',n:'SeismicSense',d:'Planetary seismic event mapper with Krishna Sharma as co-inventor.'},
+ {k:'Invention disclosure',n:'Neural-X',d:'Zero-shot multi-label text classification system.'}
+];
+const TL=[
+ {d:'Dec 2026 – now',b:'Robotics Project Guide, Moonpreneur',s:'12-month internship at an ed-tech company teaching robotics to students in the US',now:1},
+ {d:'Aug 2023 – now',b:'Lovely Professional University',s:'B.Tech Computer Science and Engineering, AI and ML, minor in economics'},
+ {d:'2021 – 2022',b:'DPS Digboi, Assam',s:'Higher secondary'},
+ {d:'2019 – 2020',b:'Shiksha – The Gurukul, Assam',s:'Matriculation'}
+];
+const AW=[
+ {d:'Hackathon',b:'Binary Blitz Hackathon',s:'Finalist',u:'/certs/binary_blitz.jpg'},
+ {d:'Hackathon',b:'Smart India Hackathon 2024, university round',s:'Qualifier'},
+ {d:'LPU, Centre of Professional Enhancement',b:'University-wide group discussion',s:'2nd runner-up',u:'/certs/lpu_gd.png'}
+];
+const ST=[['Languages',['Python','C++','Java','JavaScript','Dart']],['ML and data',['scikit-learn','XGBoost','Transformers','YOLOv8','OpenCV','pandas']],['Building',['Flutter','Flask','Streamlit','MySQL']],['Tools',['Git','GitHub','VS Code','JupyterLab','Colab','Vercel']]];
+const CE=[
+ {w:'AlgoTutors',n:'AI-Powered NLP Course',d:'Jun – Aug 2025',u:'/certs/nlp_algotutors.png'},
+ {w:'Udemy',n:'ChatGPT Made Easy: AI Essentials for Beginners',d:'Aug 2025',u:'/certs/chatgpt_ai_essentials.jpg'},
+ {w:'iamneo',n:'Data Structures and Algorithms',d:'Dec 2024',u:'/certs/dsa_iamneo.jpg'},
+ {w:'Coursera',n:'Fundamentals of Network Communication',d:'Sep 2024',u:'/certs/network_communication.jpg'},
+ {w:'Teachnook',n:'Artificial Intelligence Course',d:'Nov – Dec 2023',u:'/certs/ai_teachnook.jpg'},
+ {w:'Udemy',n:'The Complete Python Bootcamp: Zero to Hero',d:'Dec 2023',u:'/certs/python_bootcamp.jpg'},
+ {w:'Binary Blitz',n:'Hackathon finalist',d:'Hackathon',u:'/certs/binary_blitz.jpg'},
+ {w:'LPU',n:'Group discussion, 2nd runner-up',d:'University event',u:'/certs/lpu_gd.png'}
+];
+const abs=u=>u.startsWith('http')?u:SITE+u;
+
+const DEMO={km:'Clustering movies',ll:'Seeing in the dark',sq:'Catching moonquakes'};
+let filt='all';
+const FL=[['all','Everything'],['ml','Machine learning'],['apps','Apps and web']];
+function drawProjects(){
+ $('#filters').innerHTML=FL.map(([k,l])=>`<button data-f="${k}" class="${k===filt?'on':''}">${l}</button>`).join('');
+ $('#plist').innerHTML=P.filter(p=>filt==='all'||p.t===filt).map(p=>`<details class="proj" id="p-${p.n.replace(/\W+/g,'-').toLowerCase()}">
+  <summary><h3>${esc(p.n)}<span class="plus" aria-hidden="true"></span></h3><p class="what">${esc(p.w)}</p><span class="yr">${esc(p.y)}</span></summary>
+  <div class="pbody"><ul>${p.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="chips">${p.st.map(x=>`<span>${esc(x)}</span>`).join('')}</div>
+  <div class="links">${p.demo?`<button class="btn" data-demo="${p.demo}">Try the ${DEMO[p.demo].toLowerCase()} demo</button>`:''}${p.link?`<a class="btn" href="${p.link[1]}" target="_blank" rel="noopener">${esc(p.link[0])}</a>`:''}</div></div></details>`).join('');
+}
+drawProjects();
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.f;drawProjects()});
+$('#plist').addEventListener('click',e=>{const b=e.target.closest('[data-demo]');if(!b)return;showTab(b.dataset.demo);$('#lab').scrollIntoView()});
+$('#rgrid').innerHTML=R.map(r=>`<article><span class="k">${esc(r.k)}</span><h3>${esc(r.n)}</h3><p>${esc(r.d)}</p></article>`).join('');
+$('#tl').innerHTML=TL.map(t=>`<li class="${t.now?'now':''}"><span class="d">${esc(t.d)}</span><b>${esc(t.b)}</b><span class="s">${esc(t.s)}</span></li>`).join('');
+$('#awards').innerHTML=AW.map(t=>`<li><span class="d">${esc(t.d)}</span><b>${t.u?`<a href="${abs(t.u)}" target="_blank" rel="noopener">${esc(t.b)}</a>`:esc(t.b)}</b><span class="s">${esc(t.s)}</span></li>`).join('');
+$('#stack').innerHTML=ST.map(([k,v])=>`<div><dt>${k}</dt><dd>${v.map(x=>`<span>${x}</span>`).join('')}</dd></div>`).join('');
+$('#shelf').innerHTML=CE.map(c=>`<a class="cert" href="${abs(c.u)}" target="_blank" rel="noopener"><span class="who">${esc(c.w)}</span><h3>${esc(c.n)}</h3><span class="when">${esc(c.d)}</span></a>`).join('');
+const shelf=$('#shelf');
+const slide=d=>shelf.scrollBy({left:d*shelf.clientWidth*.8,behavior:RM?'auto':'smooth'});
+$('#sl').onclick=()=>slide(-1);$('#sr2').onclick=()=>slide(1);
+shelf.tabIndex=0;shelf.addEventListener('keydown',e=>{if(e.key==='ArrowRight')slide(1);if(e.key==='ArrowLeft')slide(-1)});
+
+const nav=$('#nav'),bar=$('#bar');
+addEventListener('scroll',()=>{nav.classList.toggle('s',scrollY>40);const h=document.documentElement;bar.style.width=(scrollY/(h.scrollHeight-innerHeight)*100)+'%'},{passive:true});
+function tick(){try{$('#clock').textContent=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit',weekday:'short'}).format(new Date())+' IST'}catch(e){}}
+tick();setInterval(tick,20000);
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText('tirtharajdroy@gmail.com');$('#copied').textContent='Email copied.'}catch(e){$('#copied').textContent='Copy blocked here. The address is tirtharajdroy@gmail.com'}};
+
+const hc=$('#hero'),hx=hc.getContext('2d');
+let pts=[],mouse={x:-1e4,y:-1e4},W=0,H=0,DPR=1;
+function buildHero(){
+ DPR=Math.min(devicePixelRatio||1,2);W=hc.clientWidth;H=hc.clientHeight;hc.width=W*DPR;hc.height=H*DPR;hx.setTransform(DPR,0,0,DPR,0,0);
+ const o=document.createElement('canvas'),ox=o.getContext('2d');o.width=W;o.height=H;
+ const narrow=W<700,lines=narrow?['Tirtharaj','Dutta Roy']:['Tirtharaj','Dutta Roy.'];
+ const avail=document.querySelector('#top .wrap').offsetTop-(narrow?110:120)-24;
+ let fs=Math.min(narrow?W/5.1:W/6.2,190,avail/2.15);
+ ox.fillStyle='#fff';ox.font=`800 ${fs}px Syne, sans-serif`;ox.textBaseline='alphabetic';
+ const top=narrow?110:120;
+ lines.forEach((l,i)=>ox.fillText(l,narrow?16:Math.max(16,(W-1240)/2+40),top+fs*(i+1)*0.98));
+ const d=ox.getImageData(0,0,W,H).data,gap=narrow?3:Math.max(4,Math.round(W/320));
+ const old=pts;pts=[];
+ for(let y=0;y<H;y+=gap)for(let x=0;x<W;x+=gap)if(d[(y*W+x)*4+3]>128){const q=old[pts.length];pts.push({hx:x,hy:y,x:q?q.x:Math.random()*W,y:q?q.y:Math.random()*H,vx:0,vy:0,c:Math.random()<.06})}
+ if(RM)pts.forEach(p=>{p.x=p.hx;p.y=p.hy});
+ heroGap=gap;
+}
+let heroGap=4,heroOn=true;
+function heroFrame(){
+ hx.clearRect(0,0,W,H);
+ const R2=110*110,sz=Math.max(2,heroGap-1.2);
+ for(const p of pts){
+  if(!RM){const dx=p.x-mouse.x,dy=p.y-mouse.y,d2=dx*dx+dy*dy;
+   if(d2<R2){const f=(1-d2/R2)*3.2,d=Math.sqrt(d2)||1;p.vx+=dx/d*f;p.vy+=dy/d*f}
+   p.vx+=(p.hx-p.x)*.045;p.vy+=(p.hy-p.y)*.045;p.vx*=.82;p.vy*=.82;p.x+=p.vx;p.y+=p.vy}
+  hx.fillStyle=p.c?'#ff4f9a':'#fff';hx.fillRect(p.x,p.y,sz,sz);
+ }
+ if(heroOn&&!RM)requestAnimationFrame(heroFrame);
+}
+const heroIO=new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!heroOn){heroOn=true;requestAnimationFrame(heroFrame)}heroOn=v});
+heroIO.observe(hc);
+hc.addEventListener('pointermove',e=>{const r=hc.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top});
+hc.addEventListener('pointerleave',()=>{mouse.x=mouse.y=-1e4});
+hc.addEventListener('click',()=>{for(const p of pts){p.vx+=(Math.random()-.5)*60;p.vy+=(Math.random()-.5)*60}});
+const heroRO=new ResizeObserver(()=>{buildHero();if(RM)heroFrame()});
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{heroRO.observe(hc);requestAnimationFrame(heroFrame)});
+
+function fit(c){const r=Math.min(devicePixelRatio||1,2),w=c.clientWidth,h=c.clientHeight;if(c.width!==Math.round(w*r)){c.width=Math.round(w*r);c.height=Math.round(h*r)}const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);return [x,w,h]}
+const COL=['#ff4f9a','#5ee1ff','#ffd23f','#8b7bff','#4dffa6','#ff8a3d','#ffffff'];
+let active='km';
+function showTab(t){active=t;$$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));['km','ll','sq'].forEach(k=>$('#p-'+k).hidden=k!==t);if(t==='ll')llRender();}
+$$('.tabs button').forEach(b=>b.onclick=()=>showTab(b.dataset.t));
+
+const kc=$('#km');let K=4,data=[],cents=[],asg=[],it=0,run=!RM,last=0;
+function rnd(){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function newData(){data=[];const g=3+Math.floor(Math.random()*3);for(let i=0;i<g;i++){const cx=.15+Math.random()*.7,cy=.15+Math.random()*.7,s=.04+Math.random()*.06;for(let j=0;j<55;j++)data.push([cx+rnd()*s,cy+rnd()*s*1.2])}initC()}
+function initC(){cents=[];const pool=[...data];cents.push(pool[Math.floor(Math.random()*pool.length)].slice());
+ while(cents.length<K){const d=data.map(p=>Math.min(...cents.map(c=>(p[0]-c[0])**2+(p[1]-c[1])**2)));let s=d.reduce((a,b)=>a+b,0)*Math.random(),i=0;while((s-=d[i])>0&&i<d.length-1)i++;cents.push(data[i].slice())}
+ asg=data.map(()=>-1);it=0;assign()}
+function assign(){let inr=0;asg=data.map(p=>{let b=0,bd=1e9;cents.forEach((c,i)=>{const d=(p[0]-c[0])**2+(p[1]-c[1])**2;if(d<bd){bd=d;b=i}});inr+=bd;return b});$('#kin').textContent=(inr*100).toFixed(2)}
+function step(){cents=cents.map((c,i)=>{const m=data.filter((_,j)=>asg[j]===i);return m.length?[m.reduce((a,p)=>a+p[0],0)/m.length,m.reduce((a,p)=>a+p[1],0)/m.length]:c});it++;assign();$('#kit').textContent=it}
+let draw=cents.map(c=>c.slice());
+function kmFrame(t){
+ if(active==='km'&&kc.clientWidth){const [x,w,h]=fit(kc);x.fillStyle='#0b0d2b';x.fillRect(0,0,w,h);
+  if(run&&t-last>700){step();last=t}
+  if(draw.length!==cents.length)draw=cents.map(c=>c.slice());
+  draw=draw.map((d,i)=>RM?cents[i].slice():[d[0]+(cents[i][0]-d[0])*.15,d[1]+(cents[i][1]-d[1])*.15]);
+  x.globalAlpha=.18;x.lineWidth=1;
+  data.forEach((p,j)=>{const c=draw[asg[j]];x.strokeStyle=COL[asg[j]];x.beginPath();x.moveTo(p[0]*w,p[1]*h);x.lineTo(c[0]*w,c[1]*h);x.stroke()});
+  x.globalAlpha=1;
+  data.forEach((p,j)=>{x.fillStyle=COL[asg[j]];x.beginPath();x.arc(p[0]*w,p[1]*h,3.4,0,7);x.fill()});
+  draw.forEach((c,i)=>{x.strokeStyle='#fff';x.lineWidth=3;x.fillStyle=COL[i];x.beginPath();x.arc(c[0]*w,c[1]*h,10,0,7);x.fill();x.stroke()});
+  x.fillStyle='rgba(255,255,255,.6)';x.font='13px "Inter Tight",sans-serif';x.fillText('Synthetic movies · click to add one',14,h-14);
+ }
+ requestAnimationFrame(kmFrame);
+}
+newData();requestAnimationFrame(kmFrame);
+$('#kk').oninput=e=>{K=+e.target.value;$('#kv').textContent=K;initC();draw=cents.map(c=>c.slice())};
+$('#kstep').onclick=()=>{step()};
+$('#krun').onclick=e=>{run=!run;e.target.textContent=run?'Pause':'Run';e.target.classList.toggle('on',run)};
+if(!run){$('#krun').textContent='Run';$('#krun').classList.remove('on')}
+$('#knew').onclick=()=>{newData();draw=cents.map(c=>c.slice());$('#kit').textContent=0};
+kc.addEventListener('click',e=>{const r=kc.getBoundingClientRect();const p=[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height];for(let i=0;i<8;i++)data.push([p[0]+rnd()*.015,p[1]+rnd()*.015]);assign()});
+
+const lc=$('#ll');let llMode='gamma',split=.5,showBox=false,scene=null,dark=null,enh=null,SW=0,SH=0;
+const BOX=[];
+function makeScene(w,h){
+ const o=document.createElement('canvas');o.width=w;o.height=h;const x=o.getContext('2d');BOX.length=0;
+ let g=x.createLinearGradient(0,0,0,h*.6);g.addColorStop(0,'#1b2350');g.addColorStop(1,'#4a4470');x.fillStyle=g;x.fillRect(0,0,w,h);
+ x.fillStyle='#f4f1d0';x.beginPath();x.arc(w*.82,h*.14,h*.05,0,7);x.fill();
+ const bl=[[0,.18,.17],[.15,.3,.12],[.25,.1,.16],[.39,.25,.13],[.6,.15,.18],[.76,.3,.12],[.86,.2,.16]];
+ bl.forEach(([bx,by,bw],i)=>{x.fillStyle=['#2d3157','#3a3560','#26304f','#403a66','#2f2f55','#383d63','#2a3358'][i];x.fillRect(bx*w,by*h,bw*w,h*.6-by*h);
+  for(let yy=by*h+10;yy<h*.56;yy+=h*.06)for(let xx=bx*w+8;xx<(bx+bw)*w-12;xx+=w*.03){x.fillStyle=Math.random()<.35?'#ffd27a':'#1d2140';x.fillRect(xx,yy,w*.014,h*.025)}});
+ x.fillStyle='#3b3d4e';x.fillRect(0,h*.6,w,h*.4);
+ x.fillStyle='#d9d9cf';for(let xx=0;xx<w;xx+=w*.12)x.fillRect(xx,h*.79,w*.06,h*.012);
+ x.fillStyle='#6b6f7e';x.fillRect(0,h*.6,w,h*.04);
+ // car
+ const cx=w*.52,cy=h*.66,cw=w*.24,ch=h*.13;x.fillStyle='#b8323c';x.beginPath();x.roundRect(cx,cy+ch*.35,cw,ch*.55,8);x.fill();x.beginPath();x.roundRect(cx+cw*.18,cy,cw*.55,ch*.5,10);x.fill();
+ x.fillStyle='#8fb3cf';x.fillRect(cx+cw*.24,cy+ch*.08,cw*.2,ch*.3);x.fillRect(cx+cw*.48,cy+ch*.08,cw*.2,ch*.3);
+ x.fillStyle='#111';[.2,.78].forEach(f=>{x.beginPath();x.arc(cx+cw*f,cy+ch*.92,ch*.17,0,7);x.fill()});
+ x.fillStyle='#fff6c8';x.fillRect(cx+cw-6,cy+ch*.45,6,ch*.14);BOX.push(['car',cx-4,cy-4,cw+8,ch*1.12]);
+ // person
+ const px=w*.2,py=h*.6;x.fillStyle='#c9a27e';x.beginPath();x.arc(px,py-h*.02,h*.028,0,7);x.fill();x.fillStyle='#3f6fb0';x.fillRect(px-w*.016,py+h*.01,w*.032,h*.11);x.fillStyle='#2b2b38';x.fillRect(px-w*.014,py+h*.12,w*.011,h*.09);x.fillRect(px+w*.003,py+h*.12,w*.011,h*.09);
+ BOX.push(['person',px-w*.03,py-h*.06,w*.06,h*.28]);
+ // sign + light
+ x.fillStyle='#55576a';x.fillRect(w*.9,h*.34,5,h*.3);x.fillStyle='#e8c33a';x.beginPath();x.moveTo(w*.9+2,h*.27);x.lineTo(w*.9+30,h*.34);x.lineTo(w*.9+2,h*.41);x.lineTo(w*.9-26,h*.34);x.fill();
+ BOX.push(['sign',w*.9-30,h*.26,60,h*.16]);
+ x.fillStyle='#2d6a3f';x.beginPath();x.ellipse(w*.36,h*.71,w*.04,h*.03,0,0,7);x.fill();x.fillStyle='#e0e0e0';x.fillRect(w*.33,h*.72,w*.06,h*.05);
+ BOX.push(['dog',w*.32,h*.67,w*.08,h*.11]);
+ return x.getImageData(0,0,w,h);
+}
+function llPrep(){const s=Math.min(1,520/lc.clientWidth);SW=Math.max(200,Math.round(lc.clientWidth*s));SH=Math.round(SW*10/16);scene=makeScene(SW,SH);
+ dark=new ImageData(SW,SH);const a=scene.data,b=dark.data;for(let i=0;i<a.length;i+=4){const n=(Math.random()-.5)*9;for(let k=0;k<3;k++)b[i+k]=Math.max(0,Math.min(255,a[i+k]*.11+n+3));b[i+3]=255}llCompute()}
+function clahe(Y,w,h,clip){const T=8,tw=Math.ceil(w/T),th=Math.ceil(h/T),maps=[];
+ for(let ty=0;ty<T;ty++)for(let tx=0;tx<T;tx++){const hist=new Float32Array(256);let n=0;
+  for(let y=ty*th;y<Math.min(h,(ty+1)*th);y++)for(let x=tx*tw;x<Math.min(w,(tx+1)*tw);x++){hist[Y[y*w+x]]++;n++}
+  const lim=clip*n/256;let ex=0;for(let i=0;i<256;i++)if(hist[i]>lim){ex+=hist[i]-lim;hist[i]=lim}
+  const add=ex/256,m=new Uint8Array(256);let c=0;for(let i=0;i<256;i++){c+=hist[i]+add;m[i]=Math.min(255,Math.round(c/n*255))}maps.push(m)}
+ const out=new Uint8Array(w*h);
+ for(let y=0;y<h;y++){let fy=(y-th/2)/th,y0=Math.floor(fy),ay=fy-y0;let y1=Math.min(T-1,y0+1);y0=Math.max(0,y0);if(fy<0)ay=0;
+  for(let x=0;x<w;x++){let fx=(x-tw/2)/tw,x0=Math.floor(fx),ax=fx-x0;let x1=Math.min(T-1,x0+1);x0=Math.max(0,x0);if(fx<0)ax=0;
+   const v=Y[y*w+x],a=maps[y0*T+x0][v],b=maps[y0*T+x1][v],c=maps[y1*T+x0][v],d=maps[y1*T+x1][v];
+   out[y*w+x]=(a*(1-ax)+b*ax)*(1-ay)+(c*(1-ax)+d*ax)*ay}}
+ return out}
+function llCompute(){if(!dark)return;const g=+$('#gg').value,cl=+$('#cc').value,s=dark.data,N=SW*SH;enh=new ImageData(SW,SH);const o=enh.data;
+ const Y=new Uint8Array(N);for(let i=0;i<N;i++)Y[i]=Math.round(.299*s[i*4]+.587*s[i*4+1]+.114*s[i*4+2]);
+ let Y2=Y;if(llMode!=='gamma')Y2=clahe(Y,SW,SH,cl);
+ const lut=new Float32Array(256);for(let i=0;i<256;i++)lut[i]=255*Math.pow(i/255,g);
+ for(let i=0;i<N;i++){let ny=Y2[i];if(llMode!=='clahe')ny=lut[ny];const r=Y[i]?ny/Y[i]:0,f=Math.min(r,12);
+  for(let k=0;k<3;k++)o[i*4+k]=Math.min(255,Y[i]?s[i*4+k]*f:ny);o[i*4+3]=255}
+ llRender()}
+function llRender(){if(!dark||!lc.clientWidth)return;const [x,w,h]=fit(lc);
+ const t=document.createElement('canvas');t.width=SW;t.height=SH;const tx=t.getContext('2d');tx.putImageData(dark,0,0);
+ const t2=document.createElement('canvas');t2.width=SW;t2.height=SH;t2.getContext('2d').putImageData(enh,0,0);
+ x.imageSmoothingEnabled=true;x.drawImage(t,0,0,w,h);const sx=split*w;
+ x.save();x.beginPath();x.rect(sx,0,w-sx,h);x.clip();x.drawImage(t2,0,0,w,h);x.restore();
+ if(showBox){const k=w/SW;x.lineWidth=2;x.font='600 13px "Inter Tight",sans-serif';BOX.forEach(([n,bx,by,bw,bh])=>{x.strokeStyle='#ff4f9a';x.strokeRect(bx*k,by*k,bw*k,bh*k);const tw=x.measureText(n).width+10;x.fillStyle='#ff4f9a';x.fillRect(bx*k,by*k-20,tw,20);x.fillStyle='#fff';x.fillText(n,bx*k+5,by*k-6)})}
+ x.fillStyle='#fff';x.fillRect(sx-1.5,0,3,h);x.beginPath();x.arc(sx,h/2,16,0,7);x.fill();x.fillStyle='#1c25c8';x.font='700 14px sans-serif';x.textAlign='center';x.fillText('⇆',sx,h/2+5);x.textAlign='left';
+ x.font='13px "Inter Tight",sans-serif';x.fillStyle='rgba(255,255,255,.8)';x.fillText('Raw night frame',12,22);x.textAlign='right';x.fillText('Enhanced',w-12,22);x.textAlign='left';x.fillText('Synthetic scene',12,h-12);
+}
+let drag=false;
+const setSplit=e=>{const r=lc.getBoundingClientRect();split=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));llRender()};
+lc.addEventListener('pointerdown',e=>{drag=true;lc.setPointerCapture(e.pointerId);setSplit(e)});
+lc.addEventListener('pointermove',e=>{if(drag)setSplit(e)});
+lc.addEventListener('pointerup',()=>drag=false);
+lc.tabIndex=0;lc.setAttribute('aria-label','Before and after slider, use arrow keys');
+lc.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){split=Math.max(0,split-.05);llRender()}if(e.key==='ArrowRight'){split=Math.min(1,split+.05);llRender()}});
+$('#llm').onclick=e=>{const b=e.target.closest('button');if(!b)return;llMode=b.dataset.m;$$('#llm button').forEach(x=>x.classList.toggle('on',x===b));llCompute()};
+$('#gg').oninput=e=>{$('#gv').textContent=(+e.target.value).toFixed(2);llCompute()};
+$('#cc').oninput=e=>{$('#cv').textContent=(+e.target.value).toFixed(1);llCompute()};
+$('#llbox').onclick=e=>{showBox=!showBox;e.target.classList.toggle('on',showBox);e.target.textContent=showBox?'Hide hidden objects':'Show hidden objects';llRender()};
+const llRO=new ResizeObserver(()=>{if(lc.clientWidth){if(!scene)llPrep();else llRender()}});llRO.observe(lc);
+
+const qc=$('#sq');const N=600;let sig=new Float32Array(N),ratio=new Float32Array(N),evt=new Uint8Array(N),trig=new Uint8Array(N);
+let qt=0,quakes=[],hits=0,falseA=0,inTrig=false,trigHasEvent=false,sta=1e-3,lta=1e-3;
+function sample(){const nz=+$('#nn').value;let v=rnd()*.12*nz;let e=0;
+ quakes=quakes.filter(q=>{const a=qt-q.t;if(a>q.len)return false;const env=a<8?a/8:Math.exp(-(a-8)/q.len*4);v+=Math.sin(a*q.f)*q.a*env*(.6+Math.random()*.4);e=1;return true});
+ if(Math.random()<.0035)addQuake();
+ const en=v*v;sta+=(en-sta)/12;lta+=(en-lta)/260;
+ return [v,sta/lta,e]}
+function addQuake(){quakes.push({t:qt,len:90+Math.random()*120,f:.4+Math.random()*.9,a:.5+Math.random()*1.2})}
+let qacc=0,qlast=0;
+function sqFrame(t){
+ const dt=Math.min(100,t-qlast||16);qlast=t;
+ if(!RM){qacc+=dt*.12;while(qacc>=1){qacc--;qt++;const [v,r,e]=sample();sig.copyWithin(0,1);ratio.copyWithin(0,1);evt.copyWithin(0,1);trig.copyWithin(0,1);
+  const th=+$('#tt').value,on=r>th;sig[N-1]=v;ratio[N-1]=r;evt[N-1]=e;
+  if(on&&!inTrig){inTrig=true;trigHasEvent=false}
+  if(inTrig&&e)trigHasEvent=true;
+  if(!on&&inTrig&&r<th*.6){inTrig=false;if(trigHasEvent)hits++;else falseA++;$('#qhit').textContent=hits;$('#qmiss').textContent=falseA}
+  trig[N-1]=inTrig?1:0}}
+ if(active==='sq'&&qc.clientWidth){const [x,w,h]=fit(qc);x.fillStyle='#0b0d2b';x.fillRect(0,0,w,h);
+  const dx=w/N,mid=h*.36,amp=h*.16;
+  x.fillStyle='rgba(255,79,154,.18)';for(let i=0;i<N;i++)if(trig[i])x.fillRect(i*dx,0,dx+1,h*.72);
+  x.strokeStyle='rgba(255,255,255,.12)';x.beginPath();x.moveTo(0,mid);x.lineTo(w,mid);x.stroke();
+  x.strokeStyle='#5ee1ff';x.lineWidth=1.4;x.beginPath();for(let i=0;i<N;i++){const y=mid-Math.max(-2.2,Math.min(2.2,sig[i]))*amp;i?x.lineTo(i*dx,y):x.moveTo(0,y)}x.stroke();
+  const base=h*.95,rs=h*.2/6,th=+$('#tt').value;
+  x.strokeStyle='#ffd23f';x.setLineDash([6,6]);x.beginPath();x.moveTo(0,base-th*rs);x.lineTo(w,base-th*rs);x.stroke();x.setLineDash([]);
+  x.strokeStyle='#ff4f9a';x.lineWidth=2;x.beginPath();for(let i=0;i<N;i++){const y=base-Math.min(6,ratio[i])*rs;i?x.lineTo(i*dx,y):x.moveTo(0,y)}x.stroke();
+  x.font='13px "Inter Tight",sans-serif';x.fillStyle='rgba(255,255,255,.75)';x.fillText('Synthetic lunar seismogram',12,22);x.fillText('STA/LTA ratio',12,h*.74);x.fillStyle='#ffd23f';x.textAlign='right';x.fillText('threshold',w-12,base-th*rs-6);x.textAlign='left';
+ }
+ requestAnimationFrame(sqFrame);
+}
+for(let i=0;i<N;i++){qt++;const [v,r]=sample();sig[i]=v;ratio[i]=r}
+requestAnimationFrame(sqFrame);
+$('#tt').oninput=e=>$('#tv').textContent=(+e.target.value).toFixed(1);
+$('#nn').oninput=e=>$('#nv').textContent=(+e.target.value).toFixed(1);
+$('#qquake').onclick=addQuake;
+
+const CMD=[
+ ['Lab: clustering movies','Demo',()=>{showTab('km');go('#lab')}],
+ ['Lab: seeing in the dark','Demo',()=>{showTab('ll');go('#lab')}],
+ ['Lab: catching moonquakes','Demo',()=>{showTab('sq');go('#lab')}],
+ ...P.map(p=>[p.n,'Project',()=>{filt='all';drawProjects();const d=$('#p-'+p.n.replace(/\W+/g,'-').toLowerCase());d.open=true;d.scrollIntoView()}]),
+ ['Research and inventions','Section',()=>go('#research')],
+ ['Experience and education','Section',()=>go('#path')],
+ ['Certificates','Section',()=>go('#proof')],
+ ['Contact','Section',()=>go('#contact')],
+ ['Copy email address','Action',()=>$('#copy').click()],
+ ['Open resume','Link',()=>open(SITE+'/resume.pdf','_blank')],
+ ['Open GitHub','Link',()=>open('https://github.com/Tirtharaj-D-Roy','_blank')],
+ ['Open LinkedIn','Link',()=>open('https://www.linkedin.com/in/tirtharaj-d-roy-8972a2278/','_blank')],
+ ['Back to top','Section',()=>go('#top')]
+];
+function go(s){$(s).scrollIntoView()}
+const pal=$('#pal'),pq=$('#pq'),pl=$('#pl');let sel=0,shown=[],prevFocus=null;
+function score(q,s){q=q.toLowerCase();s=s.toLowerCase();if(!q)return 1;if(s.includes(q))return 2;let i=0;for(const c of s)if(c===q[i])i++;return i===q.length?1:0}
+function renderPal(){const q=pq.value.trim();shown=CMD.map(c=>[score(q,c[0]+' '+c[1]),c]).filter(a=>a[0]).sort((a,b)=>b[0]-a[0]).map(a=>a[1]);sel=Math.min(sel,Math.max(0,shown.length-1));
+ pl.innerHTML=shown.length?shown.map((c,i)=>`<li role="option" data-i="${i}" aria-selected="${i===sel}">${esc(c[0])}<small>${c[1]}</small></li>`).join(''):'<li>No match. Try "lab", "contact" or a project name.</li>';
+ pl.querySelector('[aria-selected=true]')?.scrollIntoView({block:'nearest'})}
+function openPal(){prevFocus=document.activeElement;pal.classList.add('open');pq.value='';sel=0;renderPal();pq.focus()}
+function closePal(){pal.classList.remove('open');prevFocus?.focus?.()}
+function runSel(){const c=shown[sel];if(!c)return;closePal();c[2]()}
+$('#kbtn').onclick=openPal;
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();pal.classList.contains('open')?closePal():openPal()}else if(e.key==='/'&&!pal.classList.contains('open')&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();openPal()}});
+pq.addEventListener('input',()=>{sel=0;renderPal()});
+pq.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){sel=Math.min(shown.length-1,sel+1);renderPal();e.preventDefault()}else if(e.key==='ArrowUp'){sel=Math.max(0,sel-1);renderPal();e.preventDefault()}else if(e.key==='Enter')runSel();else if(e.key==='Escape')closePal()});
+pl.addEventListener('click',e=>{const li=e.target.closest('li[data-i]');if(!li)return;sel=+li.dataset.i;runSel()});
+pal.addEventListener('click',e=>{if(e.target===pal)closePal()});
+}
+</script>
+</body>
 </html>
