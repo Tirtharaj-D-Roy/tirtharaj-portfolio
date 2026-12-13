@@ -42,6 +42,14 @@ button,.btn{font:600 15px Geist,sans-serif;min-height:46px;padding:0 22px;border
 .compose input,.compose textarea{font:16px Geist,sans-serif;background:var(--char2);color:var(--bone);border:1px solid #33332f;border-radius:14px;padding:14px 16px;outline:none;resize:vertical}
 .compose input:focus,.compose textarea:focus{border-color:var(--mist)}
 .compose .btn{justify-self:start}.compose .note{color:var(--mist);font-size:14px}
+:root[data-theme=light] .hero,:root[data-theme=light] .dark{background:#eeeeeb;color:#171716;--line:#d5d4cf;--soft:#66655f;--card:#f7f7f5;--bone:#171716;--char:#eeeeeb;--char2:#f7f7f5;--mist:#77766f}
+:root[data-theme=light] nav{color:var(--ink)}
+:root[data-theme=light] .hi{color:#3a3a37}
+:root[data-theme=light] .status,:root[data-theme=light] footer{border-color:#d5d4cf}
+:root[data-theme=light] .stage2 p,:root[data-theme=light] #research p{color:#55544e}
+:root[data-theme=light] #research article,:root[data-theme=light] .compose input,:root[data-theme=light] .compose textarea{border-color:#d5d4cf}
+:root[data-theme=light] #research article::after{background:radial-gradient(400px circle at var(--gx,50%) var(--gy,50%),rgba(0,0,0,.05),transparent 60%)}
+:root[data-theme=light] .hero .row button{border-color:#c9c8c2}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -550,7 +558,7 @@ function buildHero(){
 }
 function heroFrame(){
  if(heroVis){
- hx.clearRect(0,0,W,H);
+ hx.clearRect(0,0,W,H);const LT=document.documentElement.dataset.theme==='light';
  const e=heroP<.2?0:Math.min(1,(heroP-.2)/.4),k=e*e*(3-2*e);
  if(!mouse.down){rotY+=vy;rotX+=vx;vy+=((RM||shape==='net'?0:.004)-vy)*.02;vx*=.94;if(shape==='net'){rotY+=(Math.round(rotY/Math.PI)*Math.PI-rotY)*.04;rotX+=(-.12-rotX)*.04}}
  const R=W<700?Math.min(W*.36,H*.2):Math.min(W,H)*.3,ccx=W<700?W*.5:W*.34,ccy=W<700?H*.3:H*.5,cy=Math.cos(rotY+tlY),sy=Math.sin(rotY+tlY),cxr=Math.cos(rotX+tlX),sxr=Math.sin(rotX+tlX);
@@ -564,7 +572,7 @@ function heroFrame(){
    if(hold){const d=Math.sqrt(d2)||1,fo=Math.min(5,900/d);p.vx-=dx/d*fo;p.vy-=dy/d*fo}else if(d2<R2&&!mouse.down){const fo=(1-d2/R2)*3,d=Math.sqrt(d2)||1;p.vx+=dx/d*fo;p.vy+=dy/d*fo}
    p.vx+=(gx-p.x)*.05;p.vy+=(gy-p.y)*.05;p.vx*=.8;p.vy*=.8;p.x+=p.vx;p.y+=p.vy}
   const depth=k?(.35+.65*(1-(z2+1)/2)):1;
-  hx.globalAlpha=depth;hx.fillStyle=p.c?'#9c9b94':(k>.5&&p.cr<.75?'#cfcdc5':'#ecebe7');
+  hx.globalAlpha=depth;hx.fillStyle=p.c?(LT?'#8d8c86':'#9c9b94'):(k>.5&&p.cr<.75?(LT?'#4a4a45':'#cfcdc5'):(LT?'#171716':'#ecebe7'));
   const s=sz*(k?f*(.7+.3*depth):1);hx.fillRect(p.x,p.y,s,s);
  }
  hx.globalAlpha=1}
@@ -856,7 +864,8 @@ pl.addEventListener('click',e=>{const li=e.target.closest('li[data-i]');if(!li)r
 [pal,term].forEach(o=>o.addEventListener('click',e=>{if(e.target===o)closeOv(o)}));
 
 const root=document.documentElement;try{const th=localStorage.getItem('theme');if(th)root.dataset.theme=th}catch(e){}
-$('#thbtn').onclick=()=>{const dk=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dk?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}};
+const eff=()=>root.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');const thl=()=>$('#thbtn').textContent=eff()==='dark'?'Light mode':'Dark mode';thl();
+$('#thbtn').onclick=()=>{root.dataset.theme=eff()==='dark'?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){};thl()};
 const spy=$$('#spy a');const spyIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)spy.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
 ['top','lab','work','research','path','proof','contact'].forEach(id=>spyIO.observe(document.getElementById(id)));
 $('#compose').onsubmit=e=>{e.preventDefault();const n=$('#cn').value.trim(),m=$('#cm').value.trim();if(!m){$('#cmn').textContent='Add a message first.';$('#cm').focus();return}
