@@ -60,9 +60,10 @@ nav kbd{font:500 12px "Geist Mono",monospace;opacity:.6}
 <style>
 .hero{height:240svh;background:var(--char);color:var(--bone);position:relative}
 .pin{position:sticky;top:0;height:100svh;overflow:hidden}
-#hero{position:absolute;inset:0;width:100%;height:100%}
+#hero{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
 .stage1,.stage2{position:absolute;left:0;right:0;bottom:0;pointer-events:none;transition:opacity .4s,transform .4s}
-.stage1 .wrap,.stage2 .wrap{pointer-events:auto;padding-bottom:clamp(28px,5vw,56px)}
+.stage1 .wrap,.stage2 .wrap{padding-bottom:clamp(28px,5vw,56px)}
+.stage1 .wrap>*,.stage2 .txt{pointer-events:auto}
 .hi{font-size:clamp(18px,2vw,22px);max-width:42ch;margin:0 0 24px;color:#cfcec8}
 .hrow{display:flex;flex-wrap:wrap;gap:12px}
 .status{display:flex;flex-wrap:wrap;gap:10px 30px;margin-top:30px;padding-top:18px;border-top:1px solid #33332f;font-size:15px;color:var(--mist)}
@@ -480,8 +481,8 @@ let heroP=0;
 function onScroll(){const h=document.documentElement;bar.style.width=(scrollY/(h.scrollHeight-innerHeight)*100)+'%';
  const hh=hero.offsetHeight-innerHeight;heroP=Math.max(0,Math.min(1,scrollY/hh));
  nav.classList.toggle('s',scrollY>hero.offsetHeight-80);
- const a=Math.min(1,heroP*3);s1.style.opacity=1-a;s1.style.transform=`translateY(${-a*40}px)`;s1.style.pointerEvents=a>.5?'none':'';
- const b=Math.max(0,Math.min(1,(heroP-.45)*3));s2.style.opacity=b;s2.style.transform=`translateY(${(1-b)*40}px)`;
+ const a=Math.min(1,heroP*3);s1.style.opacity=1-a;s1.style.transform=`translateY(${-a*40}px)`;s1.style.visibility=a>.95?'hidden':'';
+ const b=Math.max(0,Math.min(1,(heroP-.45)*3));s2.style.opacity=b;s2.style.transform=`translateY(${(1-b)*40}px)`;s2.style.visibility=b<.05?'hidden':'';
  cue.style.opacity=1-a;hint.textContent=heroP>.5?'Drag the moon to spin it.':'Move through the name. Click to scatter it.';
  const tl=$('#tl'),r=tl.getBoundingClientRect();$('#tlf').style.height=Math.max(0,Math.min(r.height-16,innerHeight*.6-r.top))+'px'}
 addEventListener('scroll',onScroll,{passive:true});
