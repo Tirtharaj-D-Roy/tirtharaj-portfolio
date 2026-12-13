@@ -25,6 +25,23 @@ button,.btn{font:600 15px Geist,sans-serif;min-height:46px;padding:0 22px;border
 .btn.solid{background:var(--bone);color:var(--char);border-color:var(--bone)}
 .btn:hover{background:var(--ink);color:var(--bg)}.dark .btn:hover,.hero .btn:hover{background:var(--bone);color:var(--char)}
 :focus-visible{outline:2px solid currentColor;outline-offset:4px}
+#spy{position:fixed;right:18px;top:50%;translate:0 -50%;z-index:45;display:flex;flex-direction:column;gap:12px}
+#spy a{display:flex;align-items:center;justify-content:flex-end;gap:10px;text-decoration:none;font-size:13px;color:var(--mist)}
+#spy a span{opacity:0;transform:translateX(6px);transition:opacity .2s,transform .2s;background:var(--char);color:var(--bone);padding:3px 9px;border-radius:999px}
+#spy a:hover span,#spy a:focus-visible span{opacity:1;transform:none}
+#spy a i{width:8px;height:8px;border-radius:50%;border:1px solid var(--mist);transition:transform .2s,background .2s}
+#spy a.on i{background:var(--mist);transform:scale(1.4)}
+@media(max-width:1100px){#spy{display:none}}
+.chipbtn{font:500 14px Geist,sans-serif;min-height:0;padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:none;color:inherit;cursor:pointer}
+.chipbtn:hover,.chipbtn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chipbtn.none{opacity:.5}
+.hero .row button{border-color:#4a4a45}.hero .row button.on{background:var(--bone);color:var(--char);border-color:var(--bone)}
+#pf{font:500 15px Geist,sans-serif;min-height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:none;color:inherit;flex:1 1 220px;max-width:340px;outline:none}
+#pf:focus{border-color:var(--ink)}#tch{display:contents}
+.compose{display:grid;gap:10px;max-width:640px;margin-top:22px}
+.compose input,.compose textarea{font:16px Geist,sans-serif;background:var(--char2);color:var(--bone);border:1px solid #33332f;border-radius:14px;padding:14px 16px;outline:none;resize:vertical}
+.compose input:focus,.compose textarea:focus{border-color:var(--mist)}
+.compose .btn{justify-self:start}.compose .note{color:var(--mist);font-size:14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -53,9 +70,11 @@ nav kbd{font:500 12px "Geist Mono",monospace;opacity:.6}
 <nav id="nav"><div class="wrap">
   <a class="logo" href="#top">Tirtharaj</a>
   <div class="links"><a href="#lab">Lab</a><a href="#work">Work</a><a href="#research">Research</a><a href="#path">Path</a><a href="#proof">Certificates</a><a href="#contact">Contact</a></div>
+  <button id="thbtn" class="mag" aria-label="Switch light or dark theme">Theme</button>
   <button id="tbtn" class="mag" aria-label="Open terminal">Terminal <kbd>`</kbd></button>
   <button id="kbtn" class="mag" aria-label="Open command palette">Jump <kbd>Ctrl K</kbd></button>
 </div></nav>
+<div id="spy" role="navigation" aria-label="Sections"><a href="#top"><span>Intro</span><i></i></a><a href="#lab"><span>Lab</span><i></i></a><a href="#work"><span>Work</span><i></i></a><a href="#research"><span>Research</span><i></i></a><a href="#path"><span>Path</span><i></i></a><a href="#proof"><span>Certificates</span><i></i></a><a href="#contact"><span>Contact</span><i></i></a></div>
 
 <style>
 .hero{height:240svh;background:var(--char);color:var(--bone);position:relative}
@@ -88,7 +107,7 @@ nav kbd{font:500 12px "Geist Mono",monospace;opacity:.6}
  <div class="pin">
   <canvas id="hero" aria-hidden="true"></canvas>
   <h1 id="sr">Tirtharaj Dutta Roy</h1>
-  <p class="hint" id="hint">Move through the name. Click to scatter it.</p>
+  <p class="hint" id="hint">Hover the name to scatter it. Hold the mouse down to pull it in.</p>
   <div class="stage1" id="s1"><div class="wrap">
     <p class="hi">Final-year computer science student at LPU. I build machine learning systems you can see working: vision in the dark, moonquake maps, recommenders and LLM research.</p>
     <div class="hrow">
@@ -102,8 +121,9 @@ nav kbd{font:500 12px "Geist Mono",monospace;opacity:.6}
     </div>
   </div></div>
   <div class="stage2" id="s2"><div class="wrap"><div class="txt">
-    <h2>The same points, now a moon.</h2>
-    <p>Every dot that spelled my name just rearranged into a sphere. Drag it to spin. That is how I like to work: take one set of data and find the shape that explains it.</p>
+    <h2 id="shapeT">The same points, now a moon.</h2>
+    <p>Every dot that spelled my name rearranges into whatever shape you pick. Drag to spin it, or tilt your phone. That is how I like to work: take one set of data and find the shape that explains it.</p>
+    <div class="row" id="shapes" style="margin-top:20px"><button data-s="moon" class="on">Moon</button><button data-s="net">Neural network</button><button data-s="galaxy">Galaxy</button></div>
     <div class="facts"><div><b>10</b><span>projects shown here</span></div><div><b>3</b><span>invention disclosures</span></div><div><b>4</b><span>live demos below</span></div></div>
   </div></div></div>
   <span class="scrollcue" id="cue">Scroll</span>
@@ -149,7 +169,7 @@ input[type=range]{width:100%;accent-color:var(--ink);height:28px}
    <canvas class="cv" id="nn" data-c="Add"></canvas>
    <div class="side">
     <h3>Watch a network learn</h3>
-    <p>A tiny neural network (2 inputs, two hidden layers of 8, one output) trains right now with gradient descent. The shading is what it believes. Click to add a light point, Shift-click or right-click for a dark one.</p>
+    <p>A tiny neural network (2 inputs, two hidden layers of 8, one output) trains right now with gradient descent. The shading is what it believes. Click or drag to paint light points; hold Shift or use the right mouse button to paint dark ones.</p>
     <div class="row" id="nnd"><button data-d="circle" class="on">Circle</button><button data-d="xor">XOR</button><button data-d="spiral">Spiral</button><button data-d="blobs">Two blobs</button></div>
     <div class="ctl"><label>Learning rate <output id="lrv">0.10</output><input type="range" id="lr" min="0.01" max="0.5" step="0.01" value="0.1"></label></div>
     <div class="row"><button id="nnrun" class="on">Pause</button><button id="nnreset">New weights</button></div>
@@ -279,7 +299,7 @@ input[type=range]{width:100%;accent-color:var(--ink);height:28px}
   <h2 class="scr">Path so far</h2>
   <div class="cols">
    <div><h3>Experience and education</h3><ol class="tl" id="tl"><span class="fill" id="tlf"></span></ol></div>
-   <div><h3>What I build with</h3><dl class="stack" id="stack"></dl>
+   <div><h3>What I build with</h3><p class="note" style="margin:-12px 0 16px">Click a skill to see the projects that use it.</p><dl class="stack" id="stack"></dl>
     <h3 style="margin-top:44px">Recognition</h3><ol class="tl" id="awards"></ol></div>
   </div>
  </div>
@@ -322,6 +342,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   <p class="lede">Open to ML and software roles, research collaborations and interesting problems. Email is the fastest way to reach me.</p>
   <div class="mail"><a class="addr" href="mailto:tirtharajdroy@gmail.com" data-c="Write">tirtharajdroy@gmail.com</a><button id="copy" class="mag">Copy email</button></div>
   <div id="copied" aria-live="polite"></div>
+  <form id="compose" class="compose">
+   <input id="cn" placeholder="Your name" autocomplete="name" aria-label="Your name">
+   <textarea id="cm" rows="3" placeholder="What would you like to build or talk about?" aria-label="Message"></textarea>
+   <button class="btn solid mag" data-c="Send">Write the email</button>
+   <span class="note" id="cmn">Opens your email app with this filled in.</span>
+  </form>
   <div class="socials">
    <a class="btn mag" href="https://www.linkedin.com/in/tirtharaj-d-roy-8972a2278/" target="_blank" rel="noopener" data-c="Open">LinkedIn</a>
    <a class="btn mag" href="https://github.com/Tirtharaj-D-Roy" target="_blank" rel="noopener" data-c="Open">GitHub</a>
@@ -432,22 +458,28 @@ const abs=u=>u.startsWith('http')?u:SITE+u;
 const pid=n=>'p-'+n.replace(/\W+/g,'-').toLowerCase();
 
 const DEMO={nn:'neural net',km:'clustering',ll:'night vision',sq:'moonquake'};
-let filt='all';
+let filt='all',tech='',q='';
 const FL=[['all','Everything'],['ml','Machine learning'],['apps','Apps and web']];
 function drawProjects(){
- $('#filters').innerHTML=FL.map(([k,l])=>`<button data-f="${k}" class="${k===filt?'on':''}">${l}</button>`).join('');
- $('#plist').innerHTML=P.map((p,i)=>[p,i]).filter(([p])=>filt==='all'||p.t===filt).map(([p,i])=>`<details class="proj" id="${pid(p.n)}" data-i="${i}">
+ if(!$('#pf')){$('#filters').innerHTML=FL.map(([k,l])=>`<button data-f="${k}">${l}</button>`).join('')+'<input id="pf" placeholder="Search projects, e.g. YOLOv8" aria-label="Search projects" autocomplete="off"><span id="tch"></span>';$('#pf').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();drawProjects()})}
+ $$('#filters [data-f]').forEach(b=>b.classList.toggle('on',b.dataset.f===filt));if(document.activeElement!==$('#pf'))$('#pf').value=q;
+ $('#tch').innerHTML=tech?`<button class="chipbtn on" id="tchx">Using ${esc(tech)} &#215;</button>`:'';
+ const L=P.map((p,i)=>[p,i]).filter(([p])=>(filt==='all'||p.t===filt)&&(!tech||p.st.some(s=>s.toLowerCase()===tech.toLowerCase()))&&(!q||(p.n+' '+p.w+' '+p.st.join(' ')+' '+p.pts.join(' ')).toLowerCase().includes(q)));
+ $('#plist').innerHTML=L.length?'':`<p class="lede" style="padding:24px 0">No project here lists ${esc(tech||q)} yet. <button class="chipbtn" id="clr">Show everything</button></p>`;
+ $('#plist').innerHTML+=L.map(([p,i])=>`<details class="proj" id="${pid(p.n)}" data-i="${i}">
   <summary data-c="Open"><span class="ix">${String(i+1).padStart(2,'0')}</span><h3>${esc(p.n)}</h3><span class="yr">${esc(p.y)}</span><p class="what">${esc(p.w)}</p></summary>
   <div class="pbody"><ul>${p.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="chips">${p.st.map(x=>`<span>${esc(x)}</span>`).join('')}</div>
   <div class="links">${p.demo?`<button class="btn" data-demo="${p.demo}">Try the ${DEMO[p.demo]} demo</button>`:''}${p.link?`<a class="btn" href="${p.link[1]}" target="_blank" rel="noopener">${esc(p.link[0])}</a>`:''}</div></div></details>`).join('');
 }
 drawProjects();
-$('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filt=b.dataset.f;drawProjects()});
-$('#plist').addEventListener('click',e=>{const b=e.target.closest('[data-demo]');if(!b)return;showTab(b.dataset.demo);$('#lab').scrollIntoView({behavior:RM?'auto':'smooth'})});
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='tchx')tech='';else filt=b.dataset.f;drawProjects()});
+$('#plist').addEventListener('click',e=>{if(e.target.id==='clr'){tech='';q='';filt='all';drawProjects();return}const b=e.target.closest('[data-demo]');if(!b)return;showTab(b.dataset.demo);$('#lab').scrollIntoView({behavior:RM?'auto':'smooth'})});
 $('#rgrid').innerHTML=R.map(r=>`<article><span class="k">${esc(r.k)}</span><h3>${esc(r.n)}</h3><p>${esc(r.d)}</p></article>`).join('');
 $('#tl').insertAdjacentHTML('beforeend',TL.map(t=>`<li class="${t.now?'now':''}"><span class="d">${esc(t.d)}</span><b>${esc(t.b)}</b><span class="s">${esc(t.s)}</span></li>`).join(''));
 $('#awards').innerHTML=AW.map(t=>`<li><span class="d">${esc(t.d)}</span><b>${t.u?`<a href="${abs(t.u)}" target="_blank" rel="noopener">${esc(t.b)}</a>`:esc(t.b)}</b><span class="s">${esc(t.s)}</span></li>`).join('');
-$('#stack').innerHTML=ST.map(([k,v])=>`<div><dt>${k}</dt><dd>${v.map(x=>`<span>${x}</span>`).join('')}</dd></div>`).join('');
+const uses=x=>P.some(p=>p.st.some(s=>s.toLowerCase()===x.toLowerCase()));
+$('#stack').innerHTML=ST.map(([k,v])=>`<div><dt>${k}</dt><dd>${v.map(x=>`<button class="chipbtn${uses(x)?'':' none'}" data-tech="${x}" data-c="Filter">${x}</button>`).join('')}</dd></div>`).join('');
+$('#stack').onclick=e=>{const b=e.target.closest('[data-tech]');if(!b)return;tech=b.dataset.tech;q='';filt='all';drawProjects();$('#work').scrollIntoView({behavior:RM?'auto':'smooth'})};
 $('#shelf').innerHTML=CE.map(c=>`<a class="cert" href="${abs(c.u)}" target="_blank" rel="noopener" data-c="Open"><span class="who">${esc(c.w)}</span><h3>${esc(c.n)}</h3><span class="when">${esc(c.d)}</span></a>`).join('');
 
 const shelf=$('#shelf');
@@ -468,7 +500,7 @@ function curLoop(){rx+=(cx-rx)*.18;ry+=(cy-ry)*.18;cur.style.transform=`translat
 if(FINE)curLoop();
 if(FINE){$$('.mag').forEach(m=>{m.addEventListener('pointermove',e=>{const r=m.getBoundingClientRect();m.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});m.addEventListener('pointerleave',()=>m.style.transform='')})}
 $$('.spot').forEach(s=>s.addEventListener('pointermove',e=>{const r=s.getBoundingClientRect();s.style.setProperty('--mx',e.clientX-r.left+'px');s.style.setProperty('--my',e.clientY-r.top+'px')}));
-$$('#research article').forEach(a=>{a.addEventListener('pointermove',e=>{const r=a.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;a.style.setProperty('--gx',x*100+'%');a.style.setProperty('--gy',y*100+'%');a.style.transform=`rotateX(${(.5-y)*8}deg) rotateY(${(x-.5)*10}deg)`});a.addEventListener('pointerleave',()=>a.style.transform='')});
+$$('#research article,.cert').forEach(a=>{a.addEventListener('pointermove',e=>{const r=a.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;a.style.setProperty('--gx',x*100+'%');a.style.setProperty('--gy',y*100+'%');a.style.transform=`rotateX(${(.5-y)*8}deg) rotateY(${(x-.5)*10}deg)`});a.addEventListener('pointerleave',()=>a.style.transform='')});
 
 const GL='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
 function scramble(el){const fin=el.dataset.t||(el.dataset.t=el.textContent);if(RM)return;let f=0;const tot=26;
@@ -483,7 +515,7 @@ function onScroll(){const h=document.documentElement;bar.style.width=(scrollY/(h
  nav.classList.toggle('s',scrollY>hero.offsetHeight-80);
  const a=Math.min(1,heroP*3);s1.style.opacity=1-a;s1.style.transform=`translateY(${-a*40}px)`;s1.style.visibility=a>.95?'hidden':'';
  const b=Math.max(0,Math.min(1,(heroP-.45)*3));s2.style.opacity=b;s2.style.transform=`translateY(${(1-b)*40}px)`;s2.style.visibility=b<.05?'hidden':'';
- cue.style.opacity=1-a;hint.textContent=heroP>.5?'Drag the moon to spin it.':'Move through the name. Click to scatter it.';
+ cue.style.opacity=1-a;hint.textContent=heroP>.5?'Drag the shape to spin it.':'Hover the name to scatter it. Hold the mouse down to pull it in.';
  const tl=$('#tl'),r=tl.getBoundingClientRect();$('#tlf').style.height=Math.max(0,Math.min(r.height-16,innerHeight*.6-r.top))+'px'}
 addEventListener('scroll',onScroll,{passive:true});
 function tick(){try{$('#clock').textContent=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit',weekday:'short'}).format(new Date())+' IST'}catch(e){}}
@@ -491,7 +523,7 @@ tick();setInterval(tick,20000);
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText('tirtharajdroy@gmail.com');$('#copied').textContent='Email copied.'}catch(e){$('#copied').textContent='Copy blocked here. The address is tirtharajdroy@gmail.com'}};
 
 const hc=$('#hero'),hx=hc.getContext('2d');
-let pts=[],mouse={x:-1e4,y:-1e4,down:false,px:0,py:0},W=0,H=0,heroGap=4,rotY=0,rotX=-.35,vy=RM?0:.004,vx=0,heroVis=true;
+let pts=[],mouse={x:-1e4,y:-1e4,down:false,px:0,py:0},W=0,H=0,heroGap=4,rotY=0,rotX=-.35,vy=RM?0:.004,vx=0,heroVis=true,shape='moon',tlX=0,tlY=0,hold=false,downT=0;
 function buildHero(){
  const DPR=Math.min(devicePixelRatio||1,2);W=hc.clientWidth;H=hc.clientHeight;hc.width=W*DPR;hc.height=H*DPR;hx.setTransform(DPR,0,0,DPR,0,0);
  const o=document.createElement('canvas'),ox=o.getContext('2d');o.width=W;o.height=H;
@@ -506,22 +538,28 @@ function buildHero(){
  const old=pts;pts=[];
  for(let y=0;y<H;y+=heroGap)for(let x=0;x<W;x+=heroGap)if(d[(y*W+x)*4+3]>128){const q=old[pts.length];pts.push({hx:x,hy:y,x:q?q.x:Math.random()*W,y:q?q.y:Math.random()*H,vx:0,vy:0,s:0,c:Math.random()<.07})}
  const n=pts.length,ga=Math.PI*(3-Math.sqrt(5));
- pts.forEach((p,i)=>{const y=1-(i/(n-1))*2,r=Math.sqrt(1-y*y),t=ga*i;p.sx=Math.cos(t)*r;p.sy=y;p.sz=Math.sin(t)*r;p.cr=.6+.4*Math.sin(p.sx*9)*Math.cos(p.sy*7)});
+ pts.forEach((p,i)=>{const y=1-(i/(n-1))*2,r=Math.sqrt(1-y*y),t=ga*i;p.m=[Math.cos(t)*r,y,Math.sin(t)*r];p.cr=.6+.4*Math.sin(p.m[0]*9)*Math.cos(p.m[1]*7);
+  const arm=i%2,gr=Math.sqrt(Math.random()),ga2=gr*5.5+arm*Math.PI+rnd()*.25;p.g=[Math.cos(ga2)*gr,rnd()*.05*(1.2-gr),Math.sin(ga2)*gr];
+  const NL=[4,6,6,6,3],li=Math.random()*5|0;
+  if(Math.random()<.35){const k=Math.random()*NL[li]|0;p.nt=[-.9+li*.45+rnd()*.03,(k-(NL[li]-1)/2)*.3+rnd()*.03,rnd()*.03]}
+  else{const l2=Math.min(3,li),a=Math.random()*NL[l2]|0,b=Math.random()*NL[l2+1]|0,u=Math.random(),y1=(a-(NL[l2]-1)/2)*.3,y2=(b-(NL[l2+1]-1)/2)*.3;p.nt=[-.9+l2*.45+.45*u,y1+(y2-y1)*u,rnd()*.01]}
+  if(p.sx===undefined){p.sx=p.m[0];p.sy=p.m[1];p.sz=p.m[2]}});
  if(RM)pts.forEach(p=>{p.x=p.hx;p.y=p.hy});
 }
 function heroFrame(){
  if(heroVis){
  hx.clearRect(0,0,W,H);
  const e=heroP<.2?0:Math.min(1,(heroP-.2)/.4),k=e*e*(3-2*e);
- if(!mouse.down){rotY+=vy;rotX+=vx;vy+=((RM?0:.004)-vy)*.02;vx*=.94}
- const R=W<700?Math.min(W*.36,H*.2):Math.min(W,H)*.3,ccx=W<700?W*.5:W*.34,ccy=W<700?H*.3:H*.5,cy=Math.cos(rotY),sy=Math.sin(rotY),cxr=Math.cos(rotX),sxr=Math.sin(rotX);
+ if(!mouse.down){rotY+=vy;rotX+=vx;vy+=((RM||shape==='net'?0:.004)-vy)*.02;vx*=.94;if(shape==='net'){rotY+=(Math.round(rotY/Math.PI)*Math.PI-rotY)*.04;rotX+=(-.12-rotX)*.04}}
+ const R=W<700?Math.min(W*.36,H*.2):Math.min(W,H)*.3,ccx=W<700?W*.5:W*.34,ccy=W<700?H*.3:H*.5,cy=Math.cos(rotY+tlY),sy=Math.sin(rotY+tlY),cxr=Math.cos(rotX+tlX),sxr=Math.sin(rotX+tlX);
  const R2=110*110,sz=Math.max(1.6,heroGap-1.4);
  for(const p of pts){
+  const T=shape==='net'?p.nt:shape==='galaxy'?p.g:p.m;p.sx+=(T[0]-p.sx)*.06;p.sy+=(T[1]-p.sy)*.06;p.sz+=(T[2]-p.sz)*.06;
   const x1=p.sx*cy+p.sz*sy,z1=-p.sx*sy+p.sz*cy,y2=p.sy*cxr-z1*sxr,z2=p.sy*sxr+z1*cxr;
   const f=600/(600+z2*R*1.2),tx=ccx+x1*R*f,ty=ccy+y2*R*f;
   const gx=p.hx+(tx-p.hx)*k,gy=p.hy+(ty-p.hy)*k;
   {const dx=p.x-mouse.x,dy=p.y-mouse.y,d2=dx*dx+dy*dy;
-   if(d2<R2&&!mouse.down){const fo=(1-d2/R2)*3,d=Math.sqrt(d2)||1;p.vx+=dx/d*fo;p.vy+=dy/d*fo}
+   if(hold){const d=Math.sqrt(d2)||1,fo=Math.min(5,900/d);p.vx-=dx/d*fo;p.vy-=dy/d*fo}else if(d2<R2&&!mouse.down){const fo=(1-d2/R2)*3,d=Math.sqrt(d2)||1;p.vx+=dx/d*fo;p.vy+=dy/d*fo}
    p.vx+=(gx-p.x)*.05;p.vy+=(gy-p.y)*.05;p.vx*=.8;p.vy*=.8;p.x+=p.vx;p.y+=p.vy}
   const depth=k?(.35+.65*(1-(z2+1)/2)):1;
   hx.globalAlpha=depth;hx.fillStyle=p.c?'#9c9b94':(k>.5&&p.cr<.75?'#cfcdc5':'#ecebe7');
@@ -532,9 +570,16 @@ function heroFrame(){
 }
 new IntersectionObserver(es=>heroVis=es[0].isIntersecting).observe(hero);
 hc.addEventListener('pointermove',e=>{const r=hc.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(mouse.down){vy=(x-mouse.px)*.004;vx=(y-mouse.py)*.003;rotY+=vy;rotX+=vx}mouse.px=x;mouse.py=y;mouse.x=x;mouse.y=y});
-hc.addEventListener('pointerleave',()=>{mouse.x=mouse.y=-1e4;mouse.down=false});
-hc.addEventListener('pointerdown',e=>{if(heroP>.4){mouse.down=true;hc.setPointerCapture(e.pointerId)}else{for(const p of pts){p.vx+=(Math.random()-.5)*70;p.vy+=(Math.random()-.5)*70}}});
-hc.addEventListener('pointerup',()=>mouse.down=false);
+hc.addEventListener('pointerleave',()=>{mouse.x=mouse.y=-1e4;mouse.down=false;hold=false});
+hc.addEventListener('pointerdown',e=>{if(heroP>.4){mouse.down=true;hc.setPointerCapture(e.pointerId)}else{hold=true;downT=performance.now()}});
+hc.addEventListener('pointerup',()=>{mouse.down=false;if(!hold)return;hold=false;
+ if(performance.now()-downT<220){for(const p of pts){p.vx+=(Math.random()-.5)*70;p.vy+=(Math.random()-.5)*70}}
+ else{for(const p of pts){const dx=p.x-mouse.x,dy=p.y-mouse.y,d=Math.hypot(dx,dy)||1;p.vx+=dx/d*28+(Math.random()-.5)*10;p.vy+=dy/d*28+(Math.random()-.5)*10}}});
+hc.addEventListener('pointercancel',()=>{hold=false;mouse.down=false});
+addEventListener('deviceorientation',e=>{if(e.gamma==null)return;tlY=e.gamma*Math.PI/180*.8;tlX=((e.beta||45)-45)*Math.PI/180*.5});
+const SHT={moon:'The same points, now a moon.',net:'Now a neural network.',galaxy:'Now a galaxy.'};
+function setShape(s){shape=s;$('#shapeT').textContent=SHT[s];$$('#shapes button').forEach(b=>b.classList.toggle('on',b.dataset.s===s));for(const p of pts){p.vx+=(Math.random()-.5)*24;p.vy+=(Math.random()-.5)*24}}
+$('#shapes').onclick=e=>{const b=e.target.closest('button');if(b)setShape(b.dataset.s)};
 const heroRO=new ResizeObserver(()=>buildHero());
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{heroRO.observe(hc);onScroll();requestAnimationFrame(heroFrame)});
 
@@ -589,8 +634,11 @@ $('#nnrun').onclick=e=>{nnRun=!nnRun;e.target.textContent=nnRun?'Pause':'Train';
 if(!nnRun){$('#nnrun').textContent='Train';$('#nnrun').classList.remove('on')}
 $('#nnreset').onclick=()=>{mkNet();nnStats()};
 function nnAdd(e,l){const r=nc.getBoundingClientRect(),[w,h,sc]=nnSc;ND.push([(e.clientX-r.left-w/2)/sc,(e.clientY-r.top-h/2)/sc,l])}
-nc.addEventListener('click',e=>nnAdd(e,e.shiftKey?0:1));
-nc.addEventListener('contextmenu',e=>{e.preventDefault();nnAdd(e,0)});
+let paint=null,lastP=0;
+nc.addEventListener('pointerdown',e=>{paint=(e.shiftKey||e.button===2)?0:1;nc.setPointerCapture(e.pointerId);nnAdd(e,paint)});
+nc.addEventListener('pointermove',e=>{if(paint===null||performance.now()-lastP<45)return;lastP=performance.now();nnAdd(e,paint)});
+nc.addEventListener('pointerup',()=>paint=null);nc.addEventListener('pointercancel',()=>paint=null);
+nc.addEventListener('contextmenu',e=>e.preventDefault());
 
 const kc=$('#km');let K=4,data=[],cents=[],asg=[],it=0,run=true,last=0,draw=[];
 function newData(){data=[];const g=3+Math.floor(Math.random()*3);for(let i=0;i<g;i++){const cx=.15+Math.random()*.7,cy=.15+Math.random()*.7,s=.04+Math.random()*.06;for(let j=0;j<55;j++)data.push([cx+rnd()*s,cy+rnd()*s*1.2])}initC()}
@@ -741,7 +789,7 @@ if(FINE)peekFrame();
 const tlI=$('#tout'),tin=$('#tin');
 function say(s,c){const d=document.createElement('div');if(c)d.className='c';d.textContent=s;tlI.appendChild(d);tlI.scrollTop=1e9}
 const TC={
- help:()=>say('Commands: whoami, projects, open <project>, lab <nn|km|ll|sq>, research, skills, contact, resume, github, linkedin, now, clear, exit'),
+ help:()=>say('Commands: whoami, projects, open <project>, lab <nn|km|ll|sq>, shape <moon|network|galaxy>, theme, research, skills, contact, resume, github, linkedin, now, clear, exit'),
  whoami:()=>say('Tirtharaj Dutta Roy. Final-year B.Tech CSE (AI and ML) at Lovely Professional University, minor in economics.\nRobotics Project Guide at Moonpreneur since December 2026.'),
  projects:()=>say(P.map((p,i)=>String(i+1).padStart(2,' ')+'  '+p.n+'  ('+p.y+')').join('\n')),
  research:()=>say(R.map(r=>'- '+r.n+'  ['+r.k+']').join('\n')),
@@ -751,10 +799,12 @@ const TC={
  resume:()=>{say('Opening resume...');open(SITE+'/resume.pdf','_blank')},
  github:()=>{say('Opening GitHub...');open('https://github.com/Tirtharaj-D-Roy','_blank')},
  linkedin:()=>{say('Opening LinkedIn...');open('https://www.linkedin.com/in/tirtharaj-d-roy-8972a2278/','_blank')},
+ shape:a=>{const s={moon:'moon',network:'net',net:'net',galaxy:'galaxy'}[a[0]];if(!s)return say('Use shape moon, shape network or shape galaxy.');closeOv(term);setShape(s);scrollTo({top:(hero.offsetHeight-innerHeight)*.9,behavior:'smooth'})},
+ theme:()=>{$('#thbtn').click();say('Theme switched.')},
  clear:()=>tlI.textContent='',
  exit:()=>closeOv(term),
  sudo:a=>say(a.join(' ').includes('hire')?'Permission granted. Email tirtharajdroy@gmail.com to finish the install.':'Nice try.'),
- open:a=>{const q=a.join(' ').toLowerCase();const p=P.find(p=>p.n.toLowerCase().includes(q));if(!q||!p)return say('No project matches "'+q+'". Type projects to see them all.');closeOv(term);filt='all';drawProjects();const d=$('#'+pid(p.n));d.open=true;d.scrollIntoView({behavior:'smooth',block:'center'})},
+ open:a=>{const q=a.join(' ').toLowerCase();const p=P.find(p=>p.n.toLowerCase().includes(q));if(!q||!p)return say('No project matches "'+q+'". Type projects to see them all.');closeOv(term);filt='all';tech='';q='';drawProjects();const d=$('#'+pid(p.n));d.open=true;d.scrollIntoView({behavior:'smooth',block:'center'})},
  lab:a=>{const k=a[0];if(!DEMO[k])return say('Use lab nn, lab km, lab ll or lab sq.');closeOv(term);showTab(k);$('#lab').scrollIntoView({behavior:'smooth'})}
 };
 const hist=[];let hi=0;
@@ -767,7 +817,7 @@ const CMD=[
  ['Lab: cluster movies','Demo',()=>{showTab('km');go('#lab')}],
  ['Lab: see in the dark','Demo',()=>{showTab('ll');go('#lab')}],
  ['Lab: catch moonquakes','Demo',()=>{showTab('sq');go('#lab')}],
- ...P.map(p=>[p.n,'Project',()=>{filt='all';drawProjects();const d=$('#'+pid(p.n));d.open=true;d.scrollIntoView({block:'center'})}]),
+ ...P.map(p=>[p.n,'Project',()=>{filt='all';tech='';q='';drawProjects();const d=$('#'+pid(p.n));d.open=true;d.scrollIntoView({block:'center'})}]),
  ['Research and inventions','Section',()=>go('#research')],
  ['Experience and education','Section',()=>go('#path')],
  ['Certificates','Section',()=>go('#proof')],
@@ -777,6 +827,10 @@ const CMD=[
  ['Open resume','Link',()=>open(SITE+'/resume.pdf','_blank')],
  ['Open GitHub','Link',()=>open('https://github.com/Tirtharaj-D-Roy','_blank')],
  ['Open LinkedIn','Link',()=>open('https://www.linkedin.com/in/tirtharaj-d-roy-8972a2278/','_blank')],
+ ['Shape: moon','Hero',()=>{setShape('moon');scrollTo({top:(hero.offsetHeight-innerHeight)*.9})}],
+ ['Shape: neural network','Hero',()=>{setShape('net');scrollTo({top:(hero.offsetHeight-innerHeight)*.9})}],
+ ['Shape: galaxy','Hero',()=>{setShape('galaxy');scrollTo({top:(hero.offsetHeight-innerHeight)*.9})}],
+ ['Switch light or dark theme','Action',()=>$('#thbtn').click()],
  ['Back to top','Section',()=>go('#top')]
 ];
 function go(s){$(s).scrollIntoView()}
@@ -799,6 +853,12 @@ pq.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){sel=Math.min(shown.len
 pl.addEventListener('click',e=>{const li=e.target.closest('li[data-i]');if(!li)return;sel=+li.dataset.i;runSel()});
 [pal,term].forEach(o=>o.addEventListener('click',e=>{if(e.target===o)closeOv(o)}));
 
+const root=document.documentElement;try{const th=localStorage.getItem('theme');if(th)root.dataset.theme=th}catch(e){}
+$('#thbtn').onclick=()=>{const dk=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dk?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme)}catch(e){}};
+const spy=$$('#spy a');const spyIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)spy.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+['top','lab','work','research','path','proof','contact'].forEach(id=>spyIO.observe(document.getElementById(id)));
+$('#compose').onsubmit=e=>{e.preventDefault();const n=$('#cn').value.trim(),m=$('#cm').value.trim();if(!m){$('#cmn').textContent='Add a message first.';$('#cm').focus();return}
+ location.href='mailto:tirtharajdroy@gmail.com?subject='+encodeURIComponent('Hello from '+(n||'your portfolio'))+'&body='+encodeURIComponent(m+(n?'\n\n'+n:''));$('#cmn').textContent='Your email app should open now. If it does not, copy the address above.'};
 const KON=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];let kp=0;
 addEventListener('keydown',e=>{kp=e.key===KON[kp]?kp+1:0;if(kp===KON.length){kp=0;scrollTo({top:0,behavior:'smooth'});setTimeout(()=>{for(const p of pts){p.vx+=(Math.random()-.5)*200;p.vy+=(Math.random()-.5)*200}},500)}});
 }
