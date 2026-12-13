@@ -466,9 +466,9 @@ addEventListener('pointermove',e=>{cx=e.clientX;cy=e.clientY;
  const lab=t&&t.dataset?t.dataset.c:'';ring.textContent=lab||'';ring.classList.toggle('big',!!lab)});
 function curLoop(){rx+=(cx-rx)*.18;ry+=(cy-ry)*.18;cur.style.transform=`translate(${cx}px,${cy}px)`;ring.style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(curLoop)}
 if(FINE)curLoop();
-if(FINE&&!RM){$$('.mag').forEach(m=>{m.addEventListener('pointermove',e=>{const r=m.getBoundingClientRect();m.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});m.addEventListener('pointerleave',()=>m.style.transform='')})}
+if(FINE){$$('.mag').forEach(m=>{m.addEventListener('pointermove',e=>{const r=m.getBoundingClientRect();m.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});m.addEventListener('pointerleave',()=>m.style.transform='')})}
 $$('.spot').forEach(s=>s.addEventListener('pointermove',e=>{const r=s.getBoundingClientRect();s.style.setProperty('--mx',e.clientX-r.left+'px');s.style.setProperty('--my',e.clientY-r.top+'px')}));
-$$('#research article').forEach(a=>{a.addEventListener('pointermove',e=>{const r=a.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;a.style.setProperty('--gx',x*100+'%');a.style.setProperty('--gy',y*100+'%');if(!RM)a.style.transform=`rotateX(${(.5-y)*8}deg) rotateY(${(x-.5)*10}deg)`});a.addEventListener('pointerleave',()=>a.style.transform='')});
+$$('#research article').forEach(a=>{a.addEventListener('pointermove',e=>{const r=a.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;a.style.setProperty('--gx',x*100+'%');a.style.setProperty('--gy',y*100+'%');a.style.transform=`rotateX(${(.5-y)*8}deg) rotateY(${(x-.5)*10}deg)`});a.addEventListener('pointerleave',()=>a.style.transform='')});
 
 const GL='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
 function scramble(el){const fin=el.dataset.t||(el.dataset.t=el.textContent);if(RM)return;let f=0;const tot=26;
@@ -491,7 +491,7 @@ tick();setInterval(tick,20000);
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText('tirtharajdroy@gmail.com');$('#copied').textContent='Email copied.'}catch(e){$('#copied').textContent='Copy blocked here. The address is tirtharajdroy@gmail.com'}};
 
 const hc=$('#hero'),hx=hc.getContext('2d');
-let pts=[],mouse={x:-1e4,y:-1e4,down:false,px:0,py:0},W=0,H=0,heroGap=4,rotY=0,rotX=-.35,vy=.004,vx=0,heroVis=true;
+let pts=[],mouse={x:-1e4,y:-1e4,down:false,px:0,py:0},W=0,H=0,heroGap=4,rotY=0,rotX=-.35,vy=RM?0:.004,vx=0,heroVis=true;
 function buildHero(){
  const DPR=Math.min(devicePixelRatio||1,2);W=hc.clientWidth;H=hc.clientHeight;hc.width=W*DPR;hc.height=H*DPR;hx.setTransform(DPR,0,0,DPR,0,0);
  const o=document.createElement('canvas'),ox=o.getContext('2d');o.width=W;o.height=H;
@@ -513,16 +513,16 @@ function heroFrame(){
  if(heroVis){
  hx.clearRect(0,0,W,H);
  const e=heroP<.2?0:Math.min(1,(heroP-.2)/.4),k=e*e*(3-2*e);
- if(!mouse.down){rotY+=vy;rotX+=vx;vy+=(.004-vy)*.02;vx*=.94}
+ if(!mouse.down){rotY+=vy;rotX+=vx;vy+=((RM?0:.004)-vy)*.02;vx*=.94}
  const R=W<700?Math.min(W*.36,H*.2):Math.min(W,H)*.3,ccx=W<700?W*.5:W*.34,ccy=W<700?H*.3:H*.5,cy=Math.cos(rotY),sy=Math.sin(rotY),cxr=Math.cos(rotX),sxr=Math.sin(rotX);
  const R2=110*110,sz=Math.max(1.6,heroGap-1.4);
  for(const p of pts){
   const x1=p.sx*cy+p.sz*sy,z1=-p.sx*sy+p.sz*cy,y2=p.sy*cxr-z1*sxr,z2=p.sy*sxr+z1*cxr;
   const f=600/(600+z2*R*1.2),tx=ccx+x1*R*f,ty=ccy+y2*R*f;
   const gx=p.hx+(tx-p.hx)*k,gy=p.hy+(ty-p.hy)*k;
-  if(!RM){const dx=p.x-mouse.x,dy=p.y-mouse.y,d2=dx*dx+dy*dy;
+  {const dx=p.x-mouse.x,dy=p.y-mouse.y,d2=dx*dx+dy*dy;
    if(d2<R2&&!mouse.down){const fo=(1-d2/R2)*3,d=Math.sqrt(d2)||1;p.vx+=dx/d*fo;p.vy+=dy/d*fo}
-   p.vx+=(gx-p.x)*.05;p.vy+=(gy-p.y)*.05;p.vx*=.8;p.vy*=.8;p.x+=p.vx;p.y+=p.vy}else{p.x=gx;p.y=gy}
+   p.vx+=(gx-p.x)*.05;p.vy+=(gy-p.y)*.05;p.vx*=.8;p.vy*=.8;p.x+=p.vx;p.y+=p.vy}
   const depth=k?(.35+.65*(1-(z2+1)/2)):1;
   hx.globalAlpha=depth;hx.fillStyle=p.c?'#9c9b94':(k>.5&&p.cr<.75?'#cfcdc5':'#ecebe7');
   const s=sz*(k?f*(.7+.3*depth):1);hx.fillRect(p.x,p.y,s,s);
@@ -545,7 +545,7 @@ function showTab(t){active=t;$$('.tabs button').forEach(b=>b.setAttribute('aria-
 $$('.tabs button').forEach(b=>b.onclick=()=>showTab(b.dataset.t));
 function rnd(){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
 
-const nc=$('#nn');let ND=[],net=null,nnRun=!RM,nnSteps=0,dset='circle';
+const nc=$('#nn');let ND=[],net=null,nnRun=true,nnSteps=0,dset='circle';
 function mkData(kind){const d=[];const n=200;
  for(let i=0;i<n;i++){let x,y,l;
   if(kind==='circle'){const r=i<n/2?Math.random()*.45:.65+Math.random()*.3,a=Math.random()*6.283;x=Math.cos(a)*r;y=Math.sin(a)*r;l=i<n/2?1:0}
@@ -592,7 +592,7 @@ function nnAdd(e,l){const r=nc.getBoundingClientRect(),[w,h,sc]=nnSc;ND.push([(e
 nc.addEventListener('click',e=>nnAdd(e,e.shiftKey?0:1));
 nc.addEventListener('contextmenu',e=>{e.preventDefault();nnAdd(e,0)});
 
-const kc=$('#km');let K=4,data=[],cents=[],asg=[],it=0,run=!RM,last=0,draw=[];
+const kc=$('#km');let K=4,data=[],cents=[],asg=[],it=0,run=true,last=0,draw=[];
 function newData(){data=[];const g=3+Math.floor(Math.random()*3);for(let i=0;i<g;i++){const cx=.15+Math.random()*.7,cy=.15+Math.random()*.7,s=.04+Math.random()*.06;for(let j=0;j<55;j++)data.push([cx+rnd()*s,cy+rnd()*s*1.2])}initC()}
 function initC(){cents=[data[Math.random()*data.length|0].slice()];
  while(cents.length<K){const d=data.map(p=>Math.min(...cents.map(c=>(p[0]-c[0])**2+(p[1]-c[1])**2)));let s=d.reduce((a,b)=>a+b,0)*Math.random(),i=0;while((s-=d[i])>0&&i<d.length-1)i++;cents.push(data[i].slice())}
@@ -692,7 +692,7 @@ function sample(){const nz=+$('#nz').value;let v=rnd()*.12*nz,e=0;
  const en=v*v;sta+=(en-sta)/12;lta+=(en-lta)/260;return [v,sta/lta,e]}
 function sqFrame(t){
  const dt=Math.min(100,t-qlast||16);qlast=t;
- if(!RM&&labVis&&active==='sq'){qacc+=dt*.12;while(qacc>=1){qacc--;qt++;const [v,r,e]=sample();sig.copyWithin(0,1);ratio.copyWithin(0,1);trig.copyWithin(0,1);
+ if(labVis&&active==='sq'){qacc+=dt*.12;while(qacc>=1){qacc--;qt++;const [v,r,e]=sample();sig.copyWithin(0,1);ratio.copyWithin(0,1);trig.copyWithin(0,1);
   const th=+$('#tt').value,on=r>th;sig[N-1]=v;ratio[N-1]=r;
   if(on&&!inTrig){inTrig=true;trigEv=false}
   if(inTrig&&e)trigEv=true;
