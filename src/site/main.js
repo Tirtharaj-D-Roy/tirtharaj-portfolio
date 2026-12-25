@@ -81,7 +81,7 @@ $('#plist').addEventListener('focusin',e=>{if(e.target.matches(':focus-visible')
 /* --- scroll --- */
 const nav=$('#nav'),bar=$('#bar');
 function onScroll(){bar.style.transform=`scaleX(${scrollY/(root.scrollHeight-innerHeight)})`;
- const heroP=clamp(scrollY/(hero.offsetHeight-innerHeight),0,1);setHeroP(heroP);nav.classList.toggle('s',scrollY>hero.offsetHeight-90);
+ const heroP=clamp(scrollY/(hero.offsetHeight-innerHeight),0,1)*.65;setHeroP(heroP);nav.classList.toggle('s',scrollY>hero.offsetHeight-90);
  const a=clamp(heroP*5,0,1);s1.style.opacity=1-a;s1.style.transform=`translateY(${-a*40}px)`;s1.style.visibility=a>.95?'hidden':'';
  const b=clamp((heroP-.3)*7,0,1);s2.style.opacity=b;s2.style.transform=`translateY(${(1-b)*40}px)`;s2.style.visibility=b>.05?'visible':'hidden';
  hint.textContent=heroP>.3?(FINE?'Drag to turn it. Click to use it.':'Swipe sideways to turn it. Tap to use it.'):(FINE?'Run your cursor through it. Click to blow it apart. Hold to pull it in.':'Swipe across it. Tap to blow it apart. Hold to pull it in.');

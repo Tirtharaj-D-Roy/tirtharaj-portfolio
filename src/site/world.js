@@ -130,6 +130,7 @@ function heroCam(){const z=H/2/Math.tan(13*DEG);hcam.aspect=W/H;const u=hcam.use
 function shadowBox(){const c=sun.shadow.camera,m=Math.max(W,H)*.62;c.left=-m;c.right=m;c.top=m;c.bottom=-m;c.near=10;c.far=3600;c.updateProjectionMatrix();back.scale.set(W*1.4,H*1.4,1)}
 
 /* ---------- the exhibit: one plinth, ten models ---------- */
+const wcap=$('#wcap'),stns=$('#stns');
 let ex,exS,exCam,exL,plinth,turn,cur=null,nxt=null,rise=0,nm=1,wf='seis';
 function makeExhibit(){exS=new THREE.Scene();exL=lights(exS,2.6,FINE?1536:1024);exCam=new THREE.PerspectiveCamera(27,1,.1,40);turn=new THREE.Group();exS.add(turn);
  plinth=new THREE.MeshStandardMaterial({color:theme().base,roughness:.85});const a=new THREE.Mesh(new THREE.LatheGeometry([[0,0],[1.72,0],[1.76,-.03],[1.76,-.2],[1.72,-.23],[1.6,-.24],[1.6,-.3],[0,-.3]].map(p=>new THREE.Vector2(...p)),110),plinth);a.receiveShadow=true;a.position.y=-.004;turn.add(a);
@@ -139,9 +140,11 @@ export function setModel(f){wf=f;if(R&&ex)lastAct=now;$('#wcap').textContent=R?m
 const ray=new THREE.Raycaster(),PZ=new THREE.Plane(V(0,0,1),-.35),PY=new THREE.Plane(V(0,1,0),-.2),nd=new THREE.Vector2();
 function exStep(dt){const want=model(wf);if(cur!==want){rise-=dt*3.4;if(rise<=0){if(cur)turn.remove(cur.g);cur=want;turn.add(cur.g);rise=0;ex.rot=cur.ry??-.38;ex.vy=.02;ex.rx=0;play('tick')}}else if(rise<1)rise=Math.min(1,rise+dt*1.7);
  const e=1-Math.pow(1-clamp(rise,0,1),3);if(!ex.drag){ex.rot+=ex.vy;ex.vy*=.95;ex.rx*=.985;if(!RM&&now-lastAct>4000)ex.rot+=((cur.ry??-.38)+Math.sin(T*.35)*.22-ex.rot)*.012}
- turn.rotation.y=ex.rot;const w=ex.w,h=ex.h-(W<=860?54:46),as=w/h,p=ex.p;const ds=as>1.1?7.7:8.4/Math.min(1,as/1.02),lift=.34+ex.rx+(p.on?-p.y*.06:0),sd=p.on?p.x*.12:0;exCam.aspect=as;exCam.position.set(Math.sin(sd)*Math.cos(lift)*ds,1.02+Math.sin(lift)*ds,Math.cos(sd)*Math.cos(lift)*ds);exCam.lookAt(0,.98,0);exCam.updateProjectionMatrix();
- if(p.on){exCam.updateMatrixWorld();ray.setFromCamera(nd.set(p.x,1-(1-p.y)*ex.h/h),exCam);if(ray.ray.intersectPlane(PZ,TMP)){turn.worldToLocal(TMP);p.lx=TMP.x;p.ly=TMP.y}if(ray.ray.intersectPlane(PY,TMP)){turn.worldToLocal(TMP);p.fx=TMP.x;p.fz=TMP.z}else p.fx=9}
- const live=!RM||now-lastAct<6000;cur.step(live?dt:0,T,p);cur.g.position.y=-(1-e)*2.9;const dk=cur.dark&&e>.4?1:0;nm+=(dk-nm)*.07;exL.k.intensity=mix(2.3,.09,nm);exL.r.intensity=mix(1.3,.35,nm);exS.environmentIntensity=mix(.5,.1,nm);plinth.color.lerp(COL.set(theme().base),.12);ex.cut=h}
+ turn.rotation.y=ex.rot;/* fit the model into the part of the stage that is on screen */
+ const r=ex.rect,vh=Math.max(ex.h*.5,Math.min(r.bottom,cvH)-Math.max(r.top,64)),y0=r.top<63?r.bottom-vh:r.top;wcap.style.transform=`translateY(${y0+vh-r.bottom}px)`;
+ const w=ex.w,h=vh-(W<=860?54:46),as=w/h,p=ex.p;const ds=as<1.02?8.4*1.02/as:mix(8.4,7.7,clamp((as-1.02)/.3,0,1)),lift=.34+ex.rx+(p.on?-p.y*.06:0),sd=p.on?p.x*.12:0;exCam.aspect=as;exCam.position.set(Math.sin(sd)*Math.cos(lift)*ds,1.02+Math.sin(lift)*ds,Math.cos(sd)*Math.cos(lift)*ds);exCam.lookAt(0,.98,0);exCam.updateProjectionMatrix();
+ if(p.on){exCam.updateMatrixWorld();ray.setFromCamera(nd.set(p.x,1-((1-p.y)*ex.h+(r.top-y0)*2)/h),exCam);if(ray.ray.intersectPlane(PZ,TMP)){turn.worldToLocal(TMP);p.lx=TMP.x;p.ly=TMP.y}if(ray.ray.intersectPlane(PY,TMP)){turn.worldToLocal(TMP);p.fx=TMP.x;p.fz=TMP.z}else p.fx=9}
+ const live=!RM||now-lastAct<6000;cur.step(live?dt:0,T,p);cur.g.position.y=-(1-e)*2.9;const dk=cur.dark&&e>.4?1:0;nm+=(dk-nm)*.07;exL.k.intensity=mix(2.3,.09,nm);exL.r.intensity=mix(1.3,.35,nm);exS.environmentIntensity=mix(.5,.1,nm);plinth.color.lerp(COL.set(theme().base),.12);ex.cut=h;ex.y0=y0}
 const COL=new THREE.Color();
 
 /* ---------- small stages ---------- */
@@ -163,14 +166,14 @@ export function nnSurface(el,GW,GH){if(!R)return null;const s=new THREE.Scene(),
 function resize(){const w=root.clientWidth,h=pin.clientHeight||innerHeight;W=w;H=h;R.setPixelRatio(Math.min(devicePixelRatio||1,dprCap));R.setSize(W,Math.max(H,innerHeight),false);cvH=Math.max(H,innerHeight);const c=R.domElement;c.style.height=cvH+'px';placeName();placeStage();shadowBox()}
 let cvH=innerHeight,dprCap=FINE?1.75:1.8,slow=0,fr=0,last=0,acc=0;
 let skip=false;
-function draw(v,s,c,cut){if(skip)return;const r=v.rect,w=r.width,h=cut||r.height;R.setViewport(r.left,cvH-r.top-h,w,h);R.setScissor(r.left,cvH-r.top-h,w,h);R.render(s,c)}
+function draw(v,s,c,cut,top=v.rect.top){if(skip)return;const r=v.rect,w=r.width,h=cut||r.height;R.setViewport(r.left,cvH-top-h,w,h);R.setScissor(r.left,cvH-top-h,w,h);R.render(s,c)}
 const on=v=>{if(!v||!v.vis)return false;const r=v.el.getBoundingClientRect();v.rect=r;v.w=r.width;v.h=r.height;return r.width>0&&r.bottom>0&&r.top<cvH};
 function frame(t){requestAnimationFrame(frame);if(document.hidden)return;const raw=t-last;last=t;now=t;acc=Math.min(acc+raw,50);if(acc<15)return;const n=acc>30?2:1,dt=1/60;acc=Math.max(0,acc-n*16.67);
  render(n,dt);if(raw<200){slow+=raw;if(++fr===90){if(slow/90>26&&dprCap>1){dprCap=Math.max(1,dprCap-.35);resize()}slow=fr=0}}}
 export function render(n=1,dt=1/60){const live=!RM||now-lastAct<6000;if(live)T+=dt*n;
- const h=on(hero),e=on(ex),p=on(plV);R.setScissorTest(false);R.clear();R.setScissorTest(true);
+ const h=on(hero),e=on(ex),p=on(plV);stns.style.visibility=h?'':'hidden';R.setScissorTest(false);R.clear();R.setScissorTest(true);
  if(h){for(let i=0;i<n;i++)heroStep(dt);heroCam();draw(hero,hs,hcam)}else stnEl.forEach(s=>s.style.opacity=0);
- if(e){for(let i=0;i<n;i++)exStep(dt);draw(ex,exS,exCam,ex.cut)}
+ if(e){for(let i=0;i<n;i++)exStep(dt);draw(ex,exS,exCam,ex.cut,ex.y0)}
  if(p){const a=plV.w/plV.h,z=8.4;plC.aspect=a;plC.position.set(0,.5,z);plC.lookAt(0,0,0);plC.updateProjectionMatrix();const hh=Math.tan(15*DEG)*z*.82,hw=hh*a;for(let i=0;i<n;i++)pl.step(live?dt:0,T,plV.p,hw,hh);draw(plV,plS,plC)}
  for(const q of small)if(on(q.v)){const v=q.v;if(!v.drag){v.rot+=v.vy;v.vy*=.95;v.rx*=.98;if(live&&q.o.sp)v.rot+=q.o.sp*dt*n}q.k.g.rotation.y=v.rot;const lf=(q.o.pitch??.22)+v.rx,a=v.w/v.h,d=q.o.d/Math.min(1,a/1.25);q.c.aspect=a;q.c.position.set(0,q.o.y+Math.sin(lf)*d,Math.cos(lf)*d);q.c.lookAt(0,q.o.y,0);q.c.updateProjectionMatrix();q.k.step(live?dt*n:0,T);draw(v,q.s,q.c)}
  if(nn&&nn.on&&on(nn.v)){const v=nn.v;if(!v.drag){v.rot+=v.vy;v.vy*=.95}nn.G.rotation.y=v.rot;const lf=.62+v.rx;nn.c.aspect=v.w/v.h;nn.c.position.set(0,Math.sin(lf)*6.2,Math.cos(lf)*6.2);nn.c.lookAt(0,-.05,0);nn.c.updateProjectionMatrix();draw(v,nn.s,nn.c)}}

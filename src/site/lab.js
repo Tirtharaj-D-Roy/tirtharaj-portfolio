@@ -167,7 +167,7 @@ function sqFrame(t){
   x.strokeStyle='#ecebe7';x.lineWidth=1.2;x.beginPath();for(let i=0;i<N;i++){const y=mid-Math.max(-2.2,Math.min(2.2,sig[i]))*amp;i?x.lineTo(i*dx,y):x.moveTo(0,y)}x.stroke();
   const base=h*.95,rs=h*.2/6,th=+$('#tt').value;
   x.strokeStyle='#d6c47e';x.setLineDash([6,6]);x.beginPath();x.moveTo(0,base-th*rs);x.lineTo(w,base-th*rs);x.stroke();x.setLineDash([]);
-  x.strokeStyle='#9fb0c4';x.lineWidth=2;x.beginPath();for(let i=0;i<N;i++){const y=base-Math.min(6,ratio[i])*rs;i?x.lineTo(i*dx,y):x.moveTo(0,y)}x.stroke();
+  x.strokeStyle='#b5b2a8';x.lineWidth=2;x.beginPath();for(let i=0;i<N;i++){const y=base-Math.min(6,ratio[i])*rs;i?x.lineTo(i*dx,y):x.moveTo(0,y)}x.stroke();
   x.font='13px Geist,sans-serif';x.fillStyle='rgba(255,255,255,.75)';x.fillText('Synthetic lunar seismogram',12,22);x.fillText('STA/LTA ratio',12,h*.74);x.fillStyle='#d6c47e';x.textAlign='right';x.fillText('threshold',w-12,base-th*rs-6);x.textAlign='left'}
  requestAnimationFrame(sqFrame)}
 for(let i=0;i<N;i++){qt++;const [v,r]=sample();sig[i]=v;ratio[i]=r}
